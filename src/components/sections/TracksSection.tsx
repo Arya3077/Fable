@@ -170,7 +170,7 @@ export function TracksSection() {
   return (
     <section
       id="tracks"
-      className="relative min-h-screen w-full bg-[#ebebeb] overflow-hidden pt-32 pb-16 flex flex-col justify-between"
+      className="relative min-h-svh w-full bg-[#ebebeb] overflow-hidden pt-28 sm:pt-32 pb-12 sm:pb-16 flex flex-col justify-between"
     >
       {/* Top-left corner accent */}
       <div
@@ -190,14 +190,14 @@ export function TracksSection() {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex gap-5 sm:gap-7 overflow-x-auto pl-10 sm:pl-20 lg:pl-28 pr-6 sm:pr-12 lg:pr-20 scroll-pl-10 sm:scroll-pl-20 lg:scroll-pl-28 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-4 sm:gap-7 overflow-x-auto pl-5 sm:pl-20 lg:pl-28 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 lg:scroll-pl-28 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {TRACKS.map((track) => (
             <button
               key={track.title}
               type="button"
               onClick={() => setSelectedTrack(track)}
-              className="group relative shrink-0 w-[280px] sm:w-[340px] lg:w-[380px] h-[300px] sm:h-[330px] rounded-[34px] border-[5px] border-white overflow-hidden shadow-[0_6px_20px_rgba(0,0,0,0.12)] snap-start transition-transform duration-300 hover:-translate-y-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2551f2]"
+              className="group relative shrink-0 w-[min(280px,calc(100vw-2.5rem))] sm:w-[340px] lg:w-[380px] h-[300px] sm:h-[330px] rounded-[34px] border-[5px] border-white overflow-hidden shadow-[0_6px_20px_rgba(0,0,0,0.12)] snap-start transition-transform duration-300 hover:-translate-y-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2551f2]"
               style={{ backgroundImage: track.gradient }}
             >
               {/* Geometric mosaic overlay */}
@@ -226,7 +226,7 @@ export function TracksSection() {
         </div>
 
         {/* Progress Track Bar */}
-        <div className="px-10 sm:px-20 lg:px-28 mt-4">
+        <div className="px-5 sm:px-20 lg:px-28 mt-4">
           <div className="w-full h-4 bg-[#d9d9d9] rounded-full overflow-hidden">
             <div
               className="h-full bg-[#2551f2] rounded-full transition-all duration-150"
@@ -237,9 +237,9 @@ export function TracksSection() {
       </div>
 
       {/* Bottom Title + Pixel Garden */}
-      <div className="relative z-10 w-full px-10 sm:px-20 lg:px-28 mt-14">
+      <div className="relative z-10 w-full px-5 sm:px-20 lg:px-28 mt-10 sm:mt-14">
         <div className="relative flex items-end justify-between gap-6">
-          <h2 className="font-space font-normal text-black text-5xl sm:text-7xl lg:text-[88px] leading-none tracking-[-0.03em] pb-5">
+          <h2 className="font-space font-normal text-black text-4xl min-[400px]:text-5xl sm:text-7xl lg:text-[88px] leading-none tracking-[-0.03em] pb-5">
             Fab Tracks
           </h2>
 
@@ -286,7 +286,7 @@ export function TracksSection() {
       >
         <DialogContent
           showCloseButton={false}
-          className="sm:max-w-lg rounded-[28px] border-4 border-white bg-[#f7f7f7] p-0 overflow-hidden shadow-2xl gap-0"
+          className="w-[calc(100%-1.5rem)] sm:max-w-lg max-h-[calc(100svh-1.5rem)] overflow-y-auto overscroll-contain rounded-[28px] border-4 border-white bg-[#f7f7f7] p-0 shadow-2xl gap-0"
         >
           {selectedTrack && (
             <>
@@ -330,7 +330,7 @@ export function TracksSection() {
                   {selectedTrack.description}
                 </p>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                   <div className="flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 border border-black/5">
                     <Trophy className="size-4 text-[#2551f2] shrink-0" />
                     <div>

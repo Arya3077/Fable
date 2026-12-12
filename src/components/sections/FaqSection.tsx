@@ -36,15 +36,15 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="relative min-h-screen w-full bg-[#ebebeb] px-6 sm:px-12 lg:px-20 pt-36 pb-24 flex items-center"
+      className="relative min-h-svh w-full bg-[#ebebeb] px-5 sm:px-12 lg:px-20 pt-28 sm:pt-36 pb-16 sm:pb-24 flex items-center"
     >
-      <div className="max-w-[1520px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-[1520px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Left Heading */}
         <div className="lg:col-span-5 flex flex-col items-start lg:items-center text-left lg:text-center">
-          <h2 className="font-space font-normal text-black text-6xl sm:text-8xl xl:text-[136px] leading-none tracking-[-0.03em]">
+          <h2 className="font-space font-normal text-black text-5xl min-[400px]:text-6xl sm:text-8xl xl:text-[136px] leading-none tracking-[-0.03em]">
             FA<span className="text-[#2551f2]">Q</span>s
           </h2>
-          <p className="font-space font-normal text-[#5c5c5c] text-lg sm:text-xl xl:text-2xl tracking-[-0.03em] mt-3">
+          <p className="font-space font-normal text-[#5c5c5c] text-base sm:text-xl xl:text-2xl tracking-[-0.03em] mt-3">
             frequently asked questions.
           </p>
         </div>
@@ -58,7 +58,7 @@ export function FaqSection() {
                 value={faq.id}
                 className="border-b border-[#b5b5b5] py-4 sm:py-6"
               >
-                <AccordionTrigger className="font-space font-normal text-lg sm:text-xl xl:text-2xl leading-tight tracking-[-0.02em] text-black hover:no-underline py-2 items-center [&_[data-slot=accordion-trigger-icon]]:size-5 [&_[data-slot=accordion-trigger-icon]]:text-black">
+                <AccordionTrigger className="gap-4 font-space font-normal text-base min-[400px]:text-lg sm:text-xl xl:text-2xl leading-tight tracking-[-0.02em] text-black hover:no-underline py-2 items-center [&_[data-slot=accordion-trigger-icon]]:size-5 [&_[data-slot=accordion-trigger-icon]]:text-black">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="font-space font-normal text-[#454545] text-sm sm:text-base xl:text-lg leading-relaxed tracking-[-0.01em] pt-2 pb-1">

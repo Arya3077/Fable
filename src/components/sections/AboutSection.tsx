@@ -31,7 +31,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full bg-[#ebebeb] overflow-hidden px-6 sm:px-12 lg:px-20 pt-36 pb-20 flex flex-col justify-between"
+      className="relative min-h-svh w-full bg-[#ebebeb] overflow-hidden px-5 sm:px-12 lg:px-20 pt-28 sm:pt-36 pb-16 sm:pb-20 flex flex-col justify-between"
     >
       {/* Top-left & Bottom-left/right corner frame accents */}
       <div
@@ -87,7 +87,7 @@ export function AboutSection() {
       <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col gap-12 lg:gap-16 my-auto">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
           {/* Staggered Display Headline */}
-          <h2 className="font-space font-normal text-[#393939] text-4xl sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
+          <h2 className="font-space font-normal text-[#393939] text-[2rem] min-[400px]:text-4xl sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
             <span className="block sm:pl-12 lg:pl-28">Grown for</span>
             <span className="block">spaces, people</span>
             <span className="block sm:pl-12 lg:pl-28">and moments</span>
@@ -119,7 +119,7 @@ export function AboutSection() {
         </div>
 
         {/* 3 Stat Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 pt-4">
           {STATS.map((stat) => (
             <div key={stat.value} className="flex flex-col items-start">
               <div className="h-[92px] flex items-end mb-2">

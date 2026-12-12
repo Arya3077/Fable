@@ -119,6 +119,7 @@ export function Navbar() {
 
           <a
             href="#about"
+            onClick={() => setMenuOpen(false)}
             aria-label="Register for Fable Chapter 01"
             className="flex items-center justify-center bg-[#2551f2] hover:bg-[#1b41cf] text-white rounded-full w-12 sm:w-20 h-9 sm:h-11 transition-colors shrink-0"
           >
@@ -130,10 +131,12 @@ export function Navbar() {
       {/* Mobile navigation panel */}
       <div
         id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
         className={cn(
           "md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out",
           menuOpen
-            ? "max-h-96 opacity-100"
+            ? "max-h-72 opacity-100"
             : "pointer-events-none max-h-0 opacity-0"
         )}
       >
