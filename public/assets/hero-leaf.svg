@@ -1,0 +1,70 @@
+<svg width="238" height="168" viewBox="0 0 238 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_195_3584)">
+<path d="M28 14H21V21H28V14Z" fill="#243522"/>
+<path d="M28 21H21V28H28V21Z" fill="#243522"/>
+<path d="M35 21H28V28H35V21Z" fill="#829745"/>
+<path d="M42 21H35V28H42V21Z" fill="#4B612D"/>
+<path d="M49 21H42V28H49V21Z" fill="#34462B"/>
+<path d="M56 21H49V28H56V21Z" fill="#243522"/>
+<path d="M35 28H28V35H35V28Z" fill="#4B612D"/>
+<path d="M42 28H35V35H42V28Z" fill="#829745"/>
+<path d="M49 28H42V35H49V28Z" fill="#829745"/>
+<path d="M56 28H49V35H56V28Z" fill="#4B612D"/>
+<path d="M63 28H56V35H63V28Z" fill="#243522"/>
+<path d="M35 35H28V42H35V35Z" fill="#243522"/>
+<path d="M42 35H35V42H42V35Z" fill="#A5B654"/>
+<path d="M49 35H42V42H49V35Z" fill="#A5B654"/>
+<path d="M56 35H49V42H56V35Z" fill="#829745"/>
+<path d="M63 35H56V42H63V35Z" fill="#34462B"/>
+<path d="M42 42H35V49H42V42Z" fill="#243522"/>
+<path d="M49 42H42V49H49V42Z" fill="#4B612D"/>
+<path d="M56 42H49V49H56V42Z" fill="#667D35"/>
+<path d="M63 42H56V49H63V42Z" fill="#667D35"/>
+<path d="M56 49H49V56H56V49Z" fill="#243522"/>
+<path d="M63 49H56V56H63V49Z" fill="#243522"/>
+</g>
+<g clip-path="url(#clip1_195_3584)">
+<path d="M168 77H161V84H168V77Z" fill="#243522"/>
+<path d="M175 77H168V84H175V77Z" fill="#4B612D"/>
+<path d="M182 77H175V84H182V77Z" fill="#A5B654"/>
+<path d="M189 77H182V84H189V77Z" fill="#34462B"/>
+<path d="M154 84H147V91H154V84Z" fill="#243522"/>
+<path d="M161 84H154V91H161V84Z" fill="#34462B"/>
+<path d="M168 84H161V91H168V84Z" fill="#D3D879"/>
+<path d="M175 84H168V91H175V84Z" fill="#A5B654"/>
+<path d="M182 84H175V91H182V84Z" fill="#829745"/>
+<path d="M154 91H147V98H154V91Z" fill="#34462B"/>
+<path d="M161 91H154V98H161V91Z" fill="#A5B654"/>
+<path d="M168 91H161V98H168V91Z" fill="#BBC96B"/>
+<path d="M175 91H168V98H175V91Z" fill="#829745"/>
+<path d="M182 91H175V98H182V91Z" fill="#243522"/>
+<path d="M154 98H147V105H154V98Z" fill="#4B612D"/>
+<path d="M161 98H154V105H161V98Z" fill="#829745"/>
+<path d="M168 98H161V105H168V98Z" fill="#4B612D"/>
+<path d="M175 98H168V105H175V98Z" fill="#34462B"/>
+<path d="M154 105H147V112H154V105Z" fill="#243522"/>
+<path d="M161 105H154V112H161V105Z" fill="#243522"/>
+<path d="M168 105H161V112H168V105Z" fill="#243522"/>
+</g>
+<g clip-path="url(#clip2_195_3584)">
+<path d="M84 126H77V133H84V126Z" fill="#243522"/>
+<path d="M91 126H84V133H91V126Z" fill="#243522"/>
+<path d="M77 133H70V140H77V133Z" fill="#34462B"/>
+<path d="M84 133H77V140H84V133Z" fill="#829745"/>
+<path d="M91 133H84V140H91V133Z" fill="#34462B"/>
+<path d="M70 140H63V147H70V140Z" fill="#243522"/>
+<path d="M77 140H70V147H77V140Z" fill="#4B612D"/>
+<path d="M84 140H77V147H84V140Z" fill="#243522"/>
+</g>
+<defs>
+<clipPath id="clip0_195_3584">
+<rect width="42" height="42" fill="white" transform="translate(21 14)"/>
+</clipPath>
+<clipPath id="clip1_195_3584">
+<rect width="42" height="35" fill="white" transform="translate(147 77)"/>
+</clipPath>
+<clipPath id="clip2_195_3584">
+<rect width="28" height="21" fill="white" transform="translate(63 126)"/>
+</clipPath>
+</defs>
+</svg>
