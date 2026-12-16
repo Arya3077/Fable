@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { useIntroPhase } from "@/components/HomeShell";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -12,6 +13,8 @@ const NAV_ITEMS = [
 ] as const;
 
 export function Navbar() {
+  const introPhase = useIntroPhase();
+  const showNav = introPhase === "scene" || introPhase === "content";
   const [active, setActive] = useState<string>("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -56,8 +59,12 @@ export function Navbar() {
 
   return (
     <header
+      aria-hidden={!showNav}
       className={cn(
-        "fixed top-4 sm:top-5 md:top-8 z-50 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-[897px] transition-all duration-500 ease-out",
+        "fixed top-4 sm:top-5 md:top-8 z-50 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-[897px] ease-out",
+        showNav
+          ? "translate-y-0 opacity-100 transition-all duration-700"
+          : "pointer-events-none -translate-y-6 opacity-0 transition-all duration-500",
         active === "home"
           ? "left-1/2 -translate-x-1/2 md:left-8 lg:left-12 md:translate-x-0"
           : "left-1/2 -translate-x-1/2"
