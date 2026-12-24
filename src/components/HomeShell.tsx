@@ -1,9 +1,11 @@
 ﻿"use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useScrollAnimations } from "@/hooks/useScrollAnimations";
 import { Navbar } from "@/components/Navbar";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { Footer } from "@/components/sections/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TracksSection } from "@/components/sections/TracksSection";
 
@@ -40,7 +42,10 @@ function preloadImage(src: string) {
 }
 
 export function HomeShell() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<IntroPhase>("loading");
+
+  useScrollAnimations(rootRef);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,7 +87,7 @@ export function HomeShell() {
 
   return (
     <IntroContext.Provider value={value}>
-      <div className="min-h-screen w-full overflow-x-clip">
+      <div ref={rootRef} className="min-h-screen w-full overflow-x-clip">
         <div
           aria-hidden={!showLoader}
           className={`fixed inset-0 z-[80] flex items-center justify-center bg-[#2551f2] transition-opacity duration-500 ${
@@ -95,19 +100,19 @@ export function HomeShell() {
                 src="/assets/hero-eyebrow-flower.png"
                 alt=""
                 aria-hidden="true"
-                className="size-6 sm:size-8 object-contain animate-[bounce_0.9s_ease-in-out_infinite] motion-reduce:animate-none"
+                className="size-6 sm:size-8 object-contain animate-[bounce_1.6s_ease-in-out_infinite] motion-reduce:animate-none"
               />
               <img
                 src="/assets/hero-eyebrow-flower.png"
                 alt=""
                 aria-hidden="true"
-                className="size-6 sm:size-8 object-contain animate-[bounce_0.9s_ease-in-out_0.15s_infinite] motion-reduce:animate-none"
+                className="size-6 sm:size-8 object-contain animate-[bounce_1.6s_ease-in-out_0.25s_infinite] motion-reduce:animate-none"
               />
               <img
                 src="/assets/hero-eyebrow-flower.png"
                 alt=""
                 aria-hidden="true"
-                className="size-6 sm:size-8 object-contain animate-[bounce_0.9s_ease-in-out_0.3s_infinite] motion-reduce:animate-none"
+                className="size-6 sm:size-8 object-contain animate-[bounce_1.6s_ease-in-out_0.5s_infinite] motion-reduce:animate-none"
               />
             </div>
             <p className="font-space text-[11px] uppercase tracking-[0.35em] text-[#f8f8f8]/80">
@@ -123,6 +128,7 @@ export function HomeShell() {
           <TracksSection />
           <FaqSection />
         </main>
+        <Footer />
       </div>
     </IntroContext.Provider>
   );

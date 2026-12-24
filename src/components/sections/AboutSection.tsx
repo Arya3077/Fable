@@ -1,4 +1,7 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
+import { ScheduleBlock } from "@/components/sections/ScheduleBlock";
 
 const STATS = [
   {
@@ -29,118 +32,211 @@ const STATS = [
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className="relative min-h-svh w-full bg-[#ebebeb] overflow-hidden px-5 sm:px-12 lg:px-20 pt-28 sm:pt-36 pb-16 sm:pb-20 flex flex-col justify-between"
-    >
-      {/* Top-left & Bottom-left/right corner frame accents */}
-      <div
-        aria-hidden="true"
-        className="hidden md:flex items-center gap-6 absolute top-7 left-6 pointer-events-none select-none"
-      >
-        <img alt="" src="/assets/corner-flower-blue.png" className="size-[22px]" />
-        <div className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60" />
-      </div>
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute top-20 left-[34px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute bottom-10 left-8 pointer-events-none select-none"
-      >
-        <img
-          alt=""
-          src="/assets/corner-flower-blue.png"
-          className="size-[22px] rotate-180"
+    <section id="about" className="relative w-full bg-[#ebebeb] overflow-hidden">
+      <div className="relative min-h-svh w-full px-5 sm:px-12 lg:px-20 pt-28 sm:pt-36 pb-16 sm:pb-20 flex flex-col justify-between">
+        {/* Top-left & Bottom-left/right corner frame accents */}
+        <div
+          aria-hidden="true"
+          className="flex items-center gap-6 absolute top-7 left-6 pointer-events-none select-none"
+        >
+          <div
+            data-scroll-rise
+            data-scroll-y="24"
+            data-scroll-scale="0.65"
+            data-scroll-origin="center center"
+            data-scroll-start="top 97%"
+            data-scroll-end="top 60%"
+          >
+            <img
+              alt=""
+              src="/assets/corner-flower-blue.png"
+              className="size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
+            />
+          </div>
+          <div
+            data-scroll-line
+            data-scroll-origin="left center"
+            className="h-[2px] w-[150px] sm:w-[220px] lg:w-[280px] bg-[#b8668f]/60"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          data-scroll-line="vertical"
+          data-scroll-origin="center top"
+          className="hidden md:block absolute top-20 left-[34px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
         />
-      </div>
-      <div
-        aria-hidden="true"
-        className="hidden md:flex items-center gap-6 absolute bottom-10 right-8 pointer-events-none select-none"
-      >
-        <div className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60" />
-        <img
-          alt=""
-          src="/assets/corner-flower-blue.png"
-          className="size-[22px] rotate-180"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute bottom-20 right-[42px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
-      />
-
-      {/* Top-right blue pixel flower */}
-      <div
-        aria-hidden="true"
-        className="hidden lg:block absolute -top-24 -right-20 w-[400px] h-[400px] pointer-events-none select-none -rotate-[28.7deg]"
-      >
-        <img
-          alt=""
-          src="/assets/about-blue-bloom.svg"
-          className="size-full object-contain"
-        />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col gap-12 lg:gap-16 my-auto">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-          {/* Staggered Display Headline */}
-          <h2 className="font-space font-normal text-[#393939] text-[2rem] min-[400px]:text-4xl sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
-            <span className="block sm:pl-12 lg:pl-28">Grown for</span>
-            <span className="block">spaces, people</span>
-            <span className="block sm:pl-12 lg:pl-28">and moments</span>
-          </h2>
-
-          {/* Register Pill CTA */}
-          <div className="shrink-0 self-start lg:self-center">
-            <a
-              href="#faqs"
-              className="group inline-flex items-center justify-between gap-5 sm:gap-8 bg-[#d9d9d9] border-[3px] border-dashed border-[#2551f2] rounded-full pl-6 sm:pl-9 pr-2.5 sm:pr-3 py-2 sm:py-2.5 hover:bg-[#d0d0d0] transition-colors"
-            >
-              <span className="font-space font-normal text-[#2551f2] text-2xl sm:text-4xl xl:text-[44px] leading-none tracking-[-0.05em]">
-                register
-              </span>
-              <span className="flex items-center justify-center bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full w-20 sm:w-28 h-11 sm:h-14 transition-colors">
-                <ArrowRight className="size-6 sm:size-8 stroke-[1.75]" />
-              </span>
-            </a>
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute bottom-10 left-8 pointer-events-none select-none"
+        >
+          <div
+            data-scroll-rise
+            data-scroll-y="24"
+            data-scroll-scale="0.65"
+            data-scroll-origin="center center"
+          >
+            <img
+              alt=""
+              src="/assets/corner-flower-blue.png"
+              className="size-[22px] rotate-180"
+            />
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="hidden md:flex items-center gap-6 absolute bottom-10 right-8 pointer-events-none select-none"
+        >
+          <div
+            data-scroll-line
+            data-scroll-origin="right center"
+            className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60"
+          />
+          <div
+            data-scroll-rise
+            data-scroll-y="24"
+            data-scroll-scale="0.65"
+            data-scroll-origin="center center"
+          >
+            <img
+              alt=""
+              src="/assets/corner-flower-blue.png"
+              className="size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
+            />
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          data-scroll-line="vertical"
+          data-scroll-origin="center bottom"
+          className="hidden md:block absolute bottom-20 right-[42px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
+        />
 
-        {/* Right-aligned description */}
-        <div className="flex justify-end">
-          <p className="font-crimson-pro font-normal text-[#7f7f7f] text-base sm:text-lg leading-relaxed max-w-[600px] text-left lg:text-right">
-            Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn
-            CEM, bringing builders together to create, collaborate, and explore
-            what&apos;s possible.
-          </p>
+        {/* Top-right blue pixel flower */}
+        <div
+          aria-hidden="true"
+          data-scroll-parallax="9"
+          data-scroll-swirl="7"
+          className="hidden lg:block absolute -top-24 -right-20 w-[400px] h-[400px] pointer-events-none select-none"
+        >
+          <img
+            alt=""
+            src="/assets/about-blue-bloom.svg"
+            className="size-full object-contain -rotate-[28.7deg]"
+          />
         </div>
 
-        {/* 3 Stat Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 pt-4">
-          {STATS.map((stat) => (
-            <div key={stat.value} className="flex flex-col items-start">
-              <div className="h-[92px] flex items-end mb-2">
-                <img
-                  alt=""
-                  src={stat.bloom}
-                  className={`${stat.bloomClass} object-contain`}
-                />
-              </div>
+        {/* Main Content */}
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col gap-4 lg:gap-14 my-auto">
+          <div className="flex flex-col gap-2 lg:gap-6">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              {/* Staggered Display Headline */}
+              <h2 className="font-space font-normal text-[#393939] text-[2rem] min-[400px]:text-4xl sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
+                <span
+                  data-scroll-rise
+                  data-scroll-y="48"
+                  data-scroll-scale="0.96"
+                  data-scroll-origin="left center"
+                  data-scroll-start="top 98%"
+                  data-scroll-end="top 52%"
+                  className="block sm:pl-12 lg:pl-28"
+                >
+                  Grown for
+                </span>
+                <span
+                  data-scroll-rise
+                  data-scroll-y="48"
+                  data-scroll-scale="0.96"
+                  data-scroll-origin="left center"
+                  data-scroll-start="top 94%"
+                  data-scroll-end="top 48%"
+                  className="block"
+                >
+                  spaces, people
+                </span>
+                <span
+                  data-scroll-rise
+                  data-scroll-y="48"
+                  data-scroll-scale="0.96"
+                  data-scroll-origin="left center"
+                  data-scroll-start="top 90%"
+                  data-scroll-end="top 44%"
+                  className="block sm:pl-12 lg:pl-28"
+                >
+                  and moments
+                </span>
+              </h2>
+
+              {/* Register Pill CTA */}
               <div
-                className={`font-crimson-text font-semibold text-4xl sm:text-[44px] leading-none tracking-[-1.2px] mb-2 ${stat.valueColor}`}
+                data-scroll-rise
+                data-scroll-y="36"
+                data-scroll-scale="0.94"
+                data-scroll-origin="center center"
+                className="shrink-0 self-start lg:self-center sm:mr-38"
               >
-                {stat.value}
+                <a
+                  href="#faqs"
+                  className="group inline-flex items-center justify-between gap-2 sm:gap-8 bg-[#d9d9d9] border-[3px] border-dashed border-[#2551f2] rounded-full pl-6 sm:pl-9 pr-2.5 sm:pr-3 py-2 sm:py-2.5 hover:bg-[#d0d0d0] transition-colors"
+                >
+                  <span className="font-space font-normal text-[#2551f2] text-2xl sm:text-4xl xl:text-[44px] leading-none tracking-[-0.05em]">
+                    register
+                  </span>
+                  <span className="flex items-center justify-center bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full w-20 sm:w-28 h-11 sm:h-14 transition-colors">
+                    <ArrowRight className="size-6 sm:size-8 stroke-[1.75]" />
+                  </span>
+                </a>
               </div>
-              <p className="font-crimson-text font-normal text-sm sm:text-base leading-snug text-black max-w-[270px]">
-                {stat.description}
+            </div>
+
+            {/* Right-aligned description */}
+            <div className="flex justify-end">
+              <p
+                data-scroll-rise
+                data-scroll-y="30"
+                data-scroll-scale="0.98"
+                className="font-crimson-pro font-normal text-[#7f7f7f] text-base sm:text-lg leading-relaxed max-w-[600px] text-left lg:text-right"
+              >
+                Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn
+                CEM, bringing builders together to create, collaborate, and explore
+                what&apos;s possible.
               </p>
             </div>
-          ))}
+          </div>
+
+          {/* 3 Stat Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 pt-4">
+            {STATS.map((stat) => (
+              <div
+                key={stat.value}
+                data-scroll-rise
+                data-scroll-y="52"
+                data-scroll-scale="0.86"
+                data-scroll-start="top 95%"
+                data-scroll-end="top 45%"
+                className="flex flex-col items-center text-center md:items-start md:text-left"
+              >
+                <div className="h-[92px] flex items-end justify-center md:justify-start mb-2">
+                  <img
+                    alt=""
+                    src={stat.bloom}
+                    className={`${stat.bloomClass} object-contain`}
+                  />
+                </div>
+                <div
+                  className={`font-crimson-text font-semibold text-4xl sm:text-[44px] leading-none tracking-[-1.2px] mb-2 ${stat.valueColor}`}
+                >
+                  {stat.value}
+                </div>
+                <p className="font-crimson-text font-normal text-sm sm:text-base leading-snug text-black max-w-[270px]">
+                  {stat.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
+
+      <ScheduleBlock />
     </section>
   );
 }

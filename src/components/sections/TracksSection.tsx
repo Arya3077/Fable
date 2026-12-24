@@ -177,11 +177,24 @@ export function TracksSection() {
         aria-hidden="true"
         className="hidden md:flex items-center gap-6 absolute top-7 left-6 pointer-events-none select-none"
       >
-        <img alt="" src="/assets/corner-flower-blue.png" className="size-[22px]" />
-        <div className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60" />
+        <div
+          data-scroll-rise
+          data-scroll-y="24"
+          data-scroll-scale="0.65"
+          data-scroll-origin="center center"
+        >
+          <img alt="" src="/assets/corner-flower-blue.png" className="size-[22px]" />
+        </div>
+        <div
+          data-scroll-line
+          data-scroll-origin="left center"
+          className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60"
+        />
       </div>
       <div
         aria-hidden="true"
+        data-scroll-line="vertical"
+        data-scroll-origin="center top"
         className="hidden md:block absolute top-20 left-[34px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
       />
 
@@ -192,36 +205,45 @@ export function TracksSection() {
           onScroll={handleScroll}
           className="flex gap-4 sm:gap-7 overflow-x-auto pl-5 sm:pl-20 lg:pl-28 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 lg:scroll-pl-28 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {TRACKS.map((track) => (
-            <button
+          {TRACKS.map((track, index) => (
+            <div
               key={track.title}
-              type="button"
-              onClick={() => setSelectedTrack(track)}
-              className="group relative shrink-0 w-[min(280px,calc(100vw-2.5rem))] sm:w-[340px] lg:w-[380px] h-[300px] sm:h-[330px] rounded-[34px] border-[5px] border-white overflow-hidden shadow-[0_6px_20px_rgba(0,0,0,0.12)] snap-start transition-transform duration-300 hover:-translate-y-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2551f2]"
-              style={{ backgroundImage: track.gradient }}
+              data-scroll-rise
+              data-scroll-y="50"
+              data-scroll-scale="0.94"
+              data-scroll-start={`top ${96 - index * 2}%`}
+              data-scroll-end={`top ${48 - index * 2}%`}
+              className="shrink-0 snap-start"
             >
-              {/* Geometric mosaic overlay */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 pointer-events-none"
+              <button
+                type="button"
+                onClick={() => setSelectedTrack(track)}
+                className="group relative w-[min(280px,calc(100vw-2.5rem))] sm:w-[340px] lg:w-[380px] h-[300px] sm:h-[330px] rounded-[34px] border-[5px] border-white overflow-hidden shadow-[0_6px_20px_rgba(0,0,0,0.12)] transition-transform duration-300 hover:-translate-y-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2551f2]"
+                style={{ backgroundImage: track.gradient }}
               >
-                {track.tiles.map((tile, i) => (
-                  <div key={i} className={`absolute ${tile.cls}`} />
-                ))}
-              </div>
+                {/* Geometric mosaic overlay */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                >
+                  {track.tiles.map((tile, i) => (
+                    <div key={i} className={`absolute ${tile.cls}`} />
+                  ))}
+                </div>
 
-              {/* Top-right circular arrow button */}
-              <div className="absolute top-10 right-10 size-14 sm:size-16 rounded-full bg-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
-                <ArrowUpRight className="size-7 text-[#2551f2] stroke-[2]" />
-              </div>
+                {/* Top-right circular arrow button */}
+                <div className="absolute top-10 right-10 size-14 sm:size-16 rounded-full bg-white flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-105">
+                  <ArrowUpRight className="size-7 text-[#2551f2] stroke-[2]" />
+                </div>
 
-              {/* Track Title */}
-              <h3
-                className={`absolute left-7 right-7 bottom-9 font-space font-bold text-2xl sm:text-[30px] leading-[1.12] tracking-[-0.03em] ${track.textColor}`}
-              >
-                {track.title}
-              </h3>
-            </button>
+                {/* Track Title */}
+                <h3
+                  className={`absolute left-7 right-7 bottom-9 font-space font-bold text-2xl sm:text-[30px] leading-[1.12] tracking-[-0.03em] ${track.textColor}`}
+                >
+                  {track.title}
+                </h3>
+              </button>
+            </div>
           ))}
         </div>
 
@@ -238,42 +260,62 @@ export function TracksSection() {
 
       {/* Bottom Title + Pixel Garden */}
       <div className="relative z-10 w-full px-5 sm:px-20 lg:px-28 mt-10 sm:mt-14">
-        <div className="relative flex items-end justify-between gap-6">
-          <h2 className="font-space font-normal text-black text-4xl min-[400px]:text-5xl sm:text-7xl lg:text-[88px] leading-none tracking-[-0.03em] pb-5">
+        <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
+          <h2
+            data-scroll-rise
+            data-scroll-y="44"
+            data-scroll-scale="0.96"
+            data-scroll-origin="left center"
+            className="font-space font-normal text-black text-4xl min-[400px]:text-5xl sm:text-7xl lg:text-[88px] leading-none tracking-[-0.03em] pb-2 sm:pb-5"
+          >
             Fab Tracks
           </h2>
 
           {/* 3-flower pixel garden sitting flush on the bottom accent line */}
           <div
             aria-hidden="true"
-            className="hidden md:flex items-end -space-x-2 shrink-0 pr-10 lg:pr-16 translate-y-[11px]"
+            className="flex items-end justify-center sm:justify-end -space-x-2 shrink-0 sm:pr-10 lg:pr-16 translate-y-[11px]"
           >
             <img
               alt=""
               src="/assets/flower-1.svg"
-              className="w-[105px] lg:w-[120px] h-auto object-contain object-bottom"
+              data-scroll-parallax="6"
+              className="w-[68px] sm:w-[105px] lg:w-[120px] h-auto object-contain object-bottom"
             />
             <img
               alt=""
               src="/assets/flower-2.svg"
-              className="w-[96px] lg:w-[110px] h-auto object-contain object-bottom"
+              data-scroll-parallax="10"
+              className="w-[62px] sm:w-[96px] lg:w-[110px] h-auto object-contain object-bottom"
             />
             <img
               alt=""
               src="/assets/flower-3.svg"
-              className="w-[88px] lg:w-[100px] h-auto object-contain object-bottom"
+              data-scroll-parallax="14"
+              className="w-[56px] sm:w-[88px] lg:w-[100px] h-auto object-contain object-bottom"
             />
           </div>
         </div>
 
         {/* Bottom accent line + corner flower */}
         <div className="flex items-center gap-6">
-          <div className="h-[2px] flex-1 bg-[#b8668f]/70" />
-          <img
-            alt=""
-            src="/assets/corner-flower-blue.png"
-            className="size-[22px] rotate-180 shrink-0"
+          <div
+            data-scroll-line
+            data-scroll-origin="left center"
+            className="h-[2px] flex-1 bg-[#b8668f]/70"
           />
+          <div
+            data-scroll-rise
+            data-scroll-y="24"
+            data-scroll-scale="0.65"
+            data-scroll-origin="center center"
+          >
+            <img
+              alt=""
+              src="/assets/corner-flower-blue.png"
+              className="size-[22px] rotate-180 shrink-0"
+            />
+          </div>
         </div>
       </div>
 

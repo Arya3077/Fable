@@ -101,25 +101,38 @@ export function HeroSection() {
             : "opacity-0 -translate-y-6 scale-90"
         }`}
       >
-        <img
-          alt=""
-          src="/assets/hero-flower.svg"
-          className="h-auto w-full object-contain sm:size-full origin-bottom motion-safe:animate-[hero-flower-bob_4.5s_ease-in-out_infinite]"
-        />
-      </div>
+        <div
+          data-scroll-parallax="10"
+          data-scroll-swirl="6"
+          className="relative size-full"
+        >
+          <img
+            alt=""
+            src="/assets/hero-flower.svg"
+            className="h-auto w-full object-contain sm:size-full origin-bottom motion-safe:animate-[hero-flower-bob_4.5s_ease-in-out_infinite]"
+          />
 
-      {/* Scattered leaf accents below corner flower */}
-      <div
-        aria-hidden="true"
-        className={`absolute right-1 top-[198px] w-[46px] min-[360px]:top-[calc(min(61.87vw,296.4px)_-_6px)] min-[360px]:w-[54px] sm:right-3 sm:top-[236px] sm:w-[80px] md:top-[270px] md:w-[105px] lg:right-5 lg:top-[340px] lg:w-[140px] pointer-events-none select-none transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-          showScene ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <img
-          alt=""
-          src="/assets/hero-leaf.svg"
-          className="size-full object-contain animate-[hero-leaf-fall_4.5s_linear_infinite] motion-reduce:animate-none"
-        />
+          {/* Leaves falling directly from the flower */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-x-0 top-[42%]"
+          >
+            <div className="absolute right-[2%] top-0 w-[clamp(58px,17vw,86px)] sm:w-[110px] md:w-[140px] lg:w-[185px]">
+              <img
+                alt=""
+                src="/assets/hero-leaf.svg"
+                className="size-full object-contain animate-[hero-leaf-fall_4.5s_linear_infinite] motion-reduce:animate-none"
+              />
+            </div>
+            <div className="absolute right-[24%] top-[6%] w-[clamp(40px,12vw,62px)] sm:w-[72px] md:w-[90px] lg:w-[118px]">
+              <img
+                alt=""
+                src="/assets/hero-leaf.svg"
+                className="size-full object-contain animate-[hero-leaf-fall-alt_5.8s_linear_1.2s_infinite] motion-reduce:animate-none"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Bottom-left Character Avatar + Vines, Foliage & Head Flowers (aligned to 500x608 ref box) */}
@@ -131,7 +144,10 @@ export function HeroSection() {
             : "opacity-0 translate-y-8 scale-95"
         }`}
       >
-        <div className="pointer-events-none relative size-full">
+        <div
+          data-scroll-parallax="8"
+          className="pointer-events-none relative size-full"
+        >
           {/* Profile vine behind neck and shoulder */}
           <img
             alt=""
@@ -270,7 +286,10 @@ export function HeroSection() {
       </div>
 
       {/* Bottom-right Partner Logos */}
-      <div className="absolute bottom-3 right-3 z-10 flex items-end gap-2 min-[360px]:gap-4 sm:bottom-8 sm:right-10 sm:gap-8">
+      <div
+        data-scroll-parallax="8"
+        className="absolute bottom-3 right-3 z-10 flex items-end gap-2 min-[360px]:gap-4 sm:bottom-8 sm:right-10 sm:gap-8"
+      >
         <div className="flex flex-col items-center">
           <img
             alt="CE Muttathara Emblem"

@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { id: "home", label: "home", href: "#home" },
   { id: "about", label: "about", href: "#about" },
-  { id: "faqs", label: "faqs", href: "#faqs" },
   { id: "tracks", label: "tracks", href: "#tracks" },
+  { id: "faqs", label: "faqs", href: "#faqs" },
 ] as const;
 
 export function Navbar() {
