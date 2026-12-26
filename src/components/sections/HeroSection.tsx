@@ -138,7 +138,7 @@ export function HeroSection() {
       {/* Bottom-left Character Avatar + Vines, Foliage & Head Flowers (aligned to 500x608 ref box) */}
       <div
         aria-hidden="true"
-        className={`absolute bottom-0 left-0 w-[135px] h-[164px] min-[360px]:w-[150px] min-[360px]:h-[183px] sm:w-[230px] sm:h-[280px] md:w-[285px] md:h-[346px] lg:w-[335px] lg:h-[407px] pointer-events-none select-none transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none ${
+        className={`absolute bottom-0 left-0 w-[52.8vw] h-[64.2vw] sm:w-[230px] sm:h-[280px] md:w-[285px] md:h-[346px] lg:w-[335px] lg:h-[407px] pointer-events-none select-none transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none ${
           showScene
             ? "opacity-100 translate-y-0 scale-100"
             : "opacity-0 translate-y-8 scale-95"
@@ -204,16 +204,16 @@ export function HeroSection() {
         </div>
 
         {/* Title + Vertical Badge */}
-        <div className="relative flex w-fit items-stretch gap-2.5 min-[360px]:gap-3 sm:gap-4">
+        <div className="relative flex w-fit items-stretch gap-[3vw] sm:gap-4">
           {/* Vertical dark pill bar */}
           <div
             data-hero="fable-bar"
             className={cn(
-              "group -mb-6 flex w-9 shrink-0 items-center justify-center bg-[#333333] py-5 min-[360px]:w-11 sm:mb-0 sm:w-11 transition-all duration-300 ease-out hover:bg-[#1f1f1f] hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)]",
+              "group flex w-[8vw] shrink-0 items-center justify-center bg-[#333333] py-5 sm:w-11 transition-all duration-300 ease-out hover:bg-[#1f1f1f] hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)]",
               !showContent && "invisible",
             )}
           >
-            <span className="font-crimson-text text-[#f8f8f8] text-[15px] min-[360px]:text-lg sm:text-lg lg:text-xl tracking-wide whitespace-nowrap -rotate-90 transition-all duration-300 group-hover:tracking-[0.18em] group-hover:text-white">
+            <span className="font-crimson-text text-[#f8f8f8] text-[4vw] sm:text-lg lg:text-xl tracking-wide whitespace-nowrap -rotate-90 transition-all duration-300 group-hover:tracking-[0.18em] group-hover:text-white">
               FABLE: CHAPTER 01
             </span>
           </div>
@@ -223,31 +223,31 @@ export function HeroSection() {
             <h1
               data-hero="headline"
               className={cn(
-                "font-space font-bold text-[#f8f8f8] text-4xl min-[360px]:text-5xl sm:text-7xl lg:text-[104px] leading-[0.84] tracking-tight",
+                "font-space font-bold text-[#f8f8f8] text-[18vw] sm:text-7xl lg:text-[104px] leading-[0.9] sm:leading-[0.84] tracking-tight",
                 !showContent && "invisible",
               )}
             >
               IDEA
             </h1>
 
-            <div className="mt-2.5 mb-3 flex flex-wrap items-center justify-start gap-2.5 min-[360px]:gap-3 sm:mt-1 sm:mb-3 sm:flex-nowrap sm:justify-start sm:gap-4">
+            <div className="mt-0 mb-0 flex flex-nowrap items-center justify-start gap-[3vw] sm:mt-1 sm:mb-3 sm:justify-start sm:gap-4">
               <span
                 data-hero="headline"
                 className={cn(
-                  "shrink-0 font-space font-bold text-[#f8f8f8] text-4xl min-[360px]:text-5xl leading-[0.84] sm:mr-3 sm:text-7xl lg:text-[104px]",
+                  "shrink-0 font-space font-bold text-[#f8f8f8] text-[18vw] leading-[0.9] sm:leading-[0.84] sm:mr-3 sm:text-7xl lg:text-[104px]",
                   !showContent && "invisible",
                 )}
               >
                 &amp;
               </span>
 
-              <div className="relative z-10 flex flex-wrap items-center justify-start gap-2 min-[360px]:gap-3 sm:gap-4">
+              <div className="relative z-10 flex flex-nowrap items-center justify-start gap-2 sm:gap-4">
                 <a
                   data-hero="cta"
                   href="#about"
                   className={cn(
                     buttonVariants(),
-                    "group h-auto bg-[#333333] hover:bg-[#1f1f1f] border border-dashed border-[#cfcfcf] rounded-none text-[#ebeaea] font-space font-normal text-sm max-[359px]:px-4 max-[359px]:py-2.5 min-[360px]:text-base min-[360px]:px-5 min-[360px]:py-3 sm:text-xl sm:px-8 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)] hover:border-white active:translate-y-0 active:shadow-none",
+                    "group h-auto bg-[#333333] hover:bg-[#1f1f1f] border border-dashed border-[#cfcfcf] rounded-[10.78px] text-[#ebeaea] font-space font-normal text-[clamp(13px,4vw,16px)] px-[4.5vw] py-[2.8vw] sm:text-xl sm:px-8 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)] hover:border-white active:translate-y-0 active:shadow-none",
                     !showContent && "invisible",
                   )}
                 >
@@ -261,7 +261,7 @@ export function HeroSection() {
                   href="#tracks"
                   className={cn(
                     buttonVariants(),
-                    "group h-auto bg-[#e5e5e5] hover:bg-white border border-[#2e2e2e] rounded-[16px] text-[#2552f2] font-space font-normal text-sm max-[359px]:px-4 max-[359px]:py-2.5 min-[360px]:text-base min-[360px]:px-6 min-[360px]:py-3 sm:text-xl sm:px-9 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:border-[#2551f2] active:translate-y-0 active:shadow-none",
+                    "group h-auto bg-[#e5e5e5] hover:bg-white border border-[#2e2e2e] rounded-[16px] text-[#2552f2] font-space font-normal text-[clamp(13px,4vw,16px)] px-[5.5vw] py-[2.8vw] sm:text-xl sm:px-9 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:border-[#2551f2] active:translate-y-0 active:shadow-none",
                     !showContent && "invisible",
                   )}
                 >
@@ -275,7 +275,7 @@ export function HeroSection() {
             <div
               data-hero="headline"
               className={cn(
-                "font-space font-bold text-[#f8f8f8] text-4xl min-[360px]:text-5xl sm:text-7xl lg:text-[104px] leading-[0.84] tracking-tight",
+                "font-space font-bold text-[#f8f8f8] text-[18vw] sm:text-7xl lg:text-[104px] leading-[0.9] sm:leading-[0.84] tracking-tight",
                 !showContent && "invisible",
               )}
             >
