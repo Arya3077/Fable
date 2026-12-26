@@ -20,10 +20,10 @@ const STATS = [
   {
     bloom: bloom60k as PixelBloomData,
     bloomClass: "w-[98px] h-[102px] rotate-[17deg]",
-    value: "₹60k",
+    value: "₹50k",
     valueColor: "text-[#704852]",
     description:
-      "A massive prize pool of 60k INR for the winners of Fable: Chapter 01",
+      "A massive prize pool of 50k INR for the winners of Fable: Chapter 01",
   },
   {
     bloom: bloom20 as PixelBloomData,

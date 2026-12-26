@@ -5,7 +5,7 @@ import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
 import flower1 from "@/data/pixel-blooms/flower-1.json";
 import flower2 from "@/data/pixel-blooms/flower-2.json";
 import flower3 from "@/data/pixel-blooms/flower-3.json";
-import { ArrowUpRight, Sparkles, Trophy, Users, X } from "lucide-react";
+import { ArrowUpRight, Trophy, Users, X } from "lucide-react";
 import {
   Dialog,
   DialogClose,
@@ -15,25 +15,15 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+const PRIZE_POOL = "₹50,000 INR";
+
 const TRACKS = [
   {
-    title: "AI Pipelines & ML Orchestration",
-    tagline: "Build intelligent workflows, agentic systems, and scalable inference pipelines.",
+    title: "Agentic AI & Automation",
+    tagline: "Intelligent systems that reason, decide and act on their own.",
     description:
-      "Design end-to-end machine learning pipelines that turn raw, messy data into reliable real-world decisions. From multi-agent orchestration and retrieval-augmented generation to edge inference optimization, push what automated intelligence can ship in 24 hours.",
-    prize: "₹25,000 + Compute Credits",
-    teamSize: "2–4 Builders",
-    focusAreas: [
-      "Agentic Workflows",
-      "RAG & Vector Search",
-      "Model Evaluation",
-      "Low-Latency Inference",
-    ],
-    sampleIdeas: [
-      "Autonomous incident-triage copilot that correlates logs, traces, and recent commits.",
-      "Multi-modal study companion that converts lecture recordings into interactive knowledge graphs.",
-      "Local-first document extraction pipeline with deterministic schema validation.",
-    ],
+      "Explore the potential of intelligent systems that can reason, make decisions and execute tasks autonomously. Build solutions using AI agents, multi-agent systems, workflow automation and intelligent assistants to simplify complex processes, improve productivity and solve real-world challenges.",
+    teamSize: "3–4 Builders",
     textColor: "text-[#1e486a]",
     gradient:
       "radial-gradient(circle at 50% 50%, rgba(255,166,254,1) 14%, rgba(176,171,251,1) 57%, rgba(137,173,250,1) 78%, rgba(97,176,249,1) 100%)",
@@ -53,23 +43,34 @@ const TRACKS = [
     ],
   },
   {
-    title: "Cloud Native & Devops",
-    tagline: "Automate infrastructure, observability, and resilient deployment pipelines.",
+    title: "Cybersecurity & Digital Trust",
+    tagline: "Make the digital world safer, more secure and trustworthy.",
     description:
-      "Craft developer tools and cloud-native platforms that make shipping software faster, safer, and easier to observe. Whether it is zero-downtime deployment automation, ephemeral preview environments, or smart cost optimization, build the backbone modern teams rely on.",
-    prize: "₹25,000 + Cloud Credits",
-    teamSize: "2–4 Builders",
-    focusAreas: [
-      "Kubernetes & Containers",
-      "CI/CD Automation",
-      "Observability & Tracing",
-      "Infrastructure as Code",
+      "Build solutions that make the digital world safer, more secure and trustworthy. Explore challenges in threat detection, data privacy, identity verification, fraud prevention and secure communication, addressing the growing need for security in an increasingly connected world.",
+    teamSize: "3–4 Builders",
+    textColor: "text-[#572424]",
+    gradient:
+      "radial-gradient(circle at 50% 50%, rgba(255,144,242,1) 0%, rgba(250,147,182,1) 25%, rgba(246,151,121,1) 50%, rgba(241,154,61,1) 75%, rgba(236,158,0,1) 100%)",
+    tiles: [
+      { cls: "left-[11%] top-[2%] w-[13%] h-[24%] bg-[#f994a1]/30" },
+      { cls: "left-[25%] top-[2%] w-[13%] h-[24%] bg-[#ed9d0a]/35" },
+      { cls: "left-[39%] top-[2%] w-[23%] h-[24%] bg-[#f8cca1]/40" },
+      { cls: "left-[63%] top-[2%] w-[13%] h-[24%] bg-[#ed9d0d]/35" },
+      { cls: "left-[89%] top-[2%] w-[9%] h-[24%] bg-[#f7d796]/40" },
+      { cls: "left-[2%] top-[27%] w-[9%] h-[14%] bg-[#c2731e]/35" },
+      { cls: "left-[39%] top-[27%] w-[23%] h-[14%] bg-[#fccfd7]/25" },
+      { cls: "left-[77%] top-[27%] w-[12%] h-[12%] bg-[#c47142]/50" },
+      { cls: "left-[89%] top-[27%] w-[9%] h-[14%] bg-[#c1731a]/50" },
+      { cls: "left-[25%] top-[90%] w-[13%] h-[8%] bg-[#ec9e01]/30" },
+      { cls: "left-[50%] top-[90%] w-[25%] h-[8%] bg-[#c1731c]/20" },
     ],
-    sampleIdeas: [
-      "Pull-request preview orchestrator that spins up seeded database branches automatically.",
-      "eBPF-powered service map visualizer highlighting latency spikes in real time.",
-      "Self-healing deployment gate that rolls back releases on anomaly detection.",
-    ],
+  },
+  {
+    title: "HealthTech & Elder Care",
+    tagline: "Make healthcare more accessible, efficient and inclusive.",
+    description:
+      "Leverage technology to make healthcare more accessible, efficient and inclusive. Explore solutions in remote patient monitoring, assistive technologies, preventive healthcare, medication management and elderly care, with a focus on improving quality of life and supporting independent living.",
+    teamSize: "3–4 Builders",
     textColor: "text-[#652929]",
     gradient:
       "radial-gradient(circle at 50% 50%, rgba(255,161,204,1) 14%, rgba(255,121,160,1) 57%, rgba(255,81,116,1) 100%)",
@@ -89,58 +90,29 @@ const TRACKS = [
     ],
   },
   {
-    title: "CyberSecurity & Intelligence",
-    tagline: "Defend systems, detect threats early, and build privacy-first tooling.",
+    title: "Climate & Disaster Resilience",
+    tagline: "Help communities prepare for, respond to and recover from crises.",
     description:
-      "Tackle modern security challenges across application security, threat intelligence, and digital privacy. Build proactive scanners, zero-trust access helpers, or OSINT analysis dashboards that help defenders stay one step ahead.",
-    prize: "₹25,000 + Security Swag",
-    teamSize: "2–4 Builders",
-    focusAreas: [
-      "Threat Detection",
-      "AppSec & SAST/DAST",
-      "Zero-Trust Identity",
-      "Privacy Engineering",
-    ],
-    sampleIdeas: [
-      "Real-time dependency and secret-leakage guard for local developer workflows.",
-      "Phishing & social-engineering analyzer for browser extensions and team inboxes.",
-      "Interactive attack-path simulator for cloud IAM permissions.",
-    ],
-    textColor: "text-[#572424]",
+      "Develop technology-driven solutions that help communities prepare for, respond to and recover from environmental challenges. Explore disaster preparedness, early warning systems, climate monitoring, sustainable resource management and emergency response to build a more resilient future.",
+    teamSize: "3–4 Builders",
+    textColor: "text-[#1f4a2c]",
     gradient:
-      "radial-gradient(circle at 50% 50%, rgba(255,144,242,1) 0%, rgba(250,147,182,1) 25%, rgba(246,151,121,1) 50%, rgba(241,154,61,1) 75%, rgba(236,158,0,1) 100%)",
+      "radial-gradient(circle at 50% 50%, rgba(226,255,176,1) 14%, rgba(158,226,150,1) 57%, rgba(84,189,140,1) 100%)",
     tiles: [
-      { cls: "left-[11%] top-[2%] w-[13%] h-[24%] bg-[#f994a1]/30" },
-      { cls: "left-[25%] top-[2%] w-[13%] h-[24%] bg-[#ed9d0a]/35" },
-      { cls: "left-[39%] top-[2%] w-[23%] h-[24%] bg-[#f8cca1]/40" },
-      { cls: "left-[63%] top-[2%] w-[13%] h-[24%] bg-[#ed9d0d]/35" },
-      { cls: "left-[89%] top-[2%] w-[9%] h-[24%] bg-[#f7d796]/40" },
-      { cls: "left-[2%] top-[27%] w-[9%] h-[14%] bg-[#c2731e]/35" },
-      { cls: "left-[39%] top-[27%] w-[23%] h-[14%] bg-[#fccfd7]/25" },
-      { cls: "left-[77%] top-[27%] w-[12%] h-[12%] bg-[#c47142]/50" },
-      { cls: "left-[89%] top-[27%] w-[9%] h-[14%] bg-[#c1731a]/50" },
-      { cls: "left-[25%] top-[90%] w-[13%] h-[8%] bg-[#ec9e01]/30" },
-      { cls: "left-[50%] top-[90%] w-[25%] h-[8%] bg-[#c1731c]/20" },
+      { cls: "left-[2%] top-[2%] w-[24%] h-[23%] bg-[#b9eea0]/30" },
+      { cls: "left-[40%] top-[2%] w-[12%] h-[10%] bg-[#8fdc9d]/65" },
+      { cls: "left-[53%] top-[2%] w-[15%] h-[23%] bg-[#c6f0a6]/35" },
+      { cls: "left-[27%] top-[13%] w-[25%] h-[12%] bg-[#e6fbc2]/45" },
+      { cls: "left-[28%] top-[26%] w-[24%] h-[14%] bg-[#f1ffd2]/55" },
+      { cls: "left-[68%] top-[90%] w-[14%] h-[8%] bg-[#2f9a6c]/20" },
     ],
   },
   {
-    title: "Open Innovation & Web3",
-    tagline: "Reimagine open ecosystems, decentralized trust, and wildcard ideas.",
+    title: "GovTech & Local Language AI",
+    tagline: "Make public services accessible to everyone, in every language.",
     description:
-      "An open canvas for bold experiments that don't fit a single box—from decentralized coordination, verifiable credentials, and creator-owned protocols to civic tech and accessible everyday utilities.",
-    prize: "₹25,000 + Ecosystem Grants",
-    teamSize: "2–4 Builders",
-    focusAreas: [
-      "Decentralized Protocols",
-      "Verifiable Identity",
-      "Civic & Community Tech",
-      "Wildcard Prototypes",
-    ],
-    sampleIdeas: [
-      "Zero-knowledge event ticketing and proof-of-attendance pass for student communities.",
-      "Peer-to-peer local resource sharing and micro-bounty board for campuses.",
-      "Open-source hardware + web dashboard for neighborhood air-quality mapping.",
-    ],
+      "Reimagine how citizens interact with public services through accessible and inclusive technology. Explore digital governance, civic engagement, multilingual AI, regional language processing and intelligent public service platforms that bridge language barriers and make essential services accessible to everyone.",
+    teamSize: "3–4 Builders",
     textColor: "text-[#1e486a]",
     gradient:
       "radial-gradient(circle at 50% 50%, rgba(182,240,255,1) 14%, rgba(137,173,250,1) 60%, rgba(97,176,249,1) 100%)",
@@ -392,10 +364,10 @@ export function TracksSection() {
                     <Trophy className="size-4 text-[#2551f2] shrink-0" />
                     <div>
                       <p className="text-[11px] uppercase tracking-wider text-black/50 font-medium">
-                        Track Prize
+                        Prize Pool
                       </p>
                       <p className="text-xs sm:text-sm font-semibold text-black">
-                        {selectedTrack.prize}
+                        {PRIZE_POOL}
                       </p>
                     </div>
                   </div>
@@ -410,37 +382,6 @@ export function TracksSection() {
                       </p>
                     </div>
                   </div>
-                </div>
-
-                <div>
-                  <h4 className="font-space text-xs uppercase tracking-wider text-black/55 font-semibold mb-2">
-                    Focus Areas
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedTrack.focusAreas.map((area) => (
-                      <span
-                        key={area}
-                        className="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-medium text-black/85 border border-black/10"
-                      >
-                        {area}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-space text-xs uppercase tracking-wider text-black/55 font-semibold mb-2 flex items-center gap-1.5">
-                    <Sparkles className="size-3.5 text-[#2551f2]" />
-                    Sample Problem Ideas
-                  </h4>
-                  <ul className="space-y-1.5 text-sm text-black/80 font-jakarta">
-                    {selectedTrack.sampleIdeas.map((idea) => (
-                      <li key={idea} className="flex items-start gap-2">
-                        <span className="mt-1.5 size-1.5 rounded-full bg-[#2551f2] shrink-0" />
-                        <span>{idea}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               </div>
             </>
