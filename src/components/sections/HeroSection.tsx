@@ -2,6 +2,8 @@
 
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
+import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import heroFlower from "@/data/pixel-blooms/hero-flower.json";
 import { useIntroPhase } from "@/components/HomeShell";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -106,10 +108,9 @@ export function HeroSection() {
           data-scroll-swirl="6"
           className="relative size-full"
         >
-          <img
-            alt=""
-            src="/assets/hero-flower.svg"
-            className="h-auto w-full object-contain sm:size-full origin-bottom motion-safe:animate-[hero-flower-bob_4.5s_ease-in-out_infinite]"
+          <PixelBloom
+            data={heroFlower as PixelBloomData}
+            className="h-auto w-full sm:size-full origin-bottom motion-safe:animate-[hero-flower-bob_4.5s_ease-in-out_infinite]"
           />
 
           {/* Leaves falling directly from the flower */}

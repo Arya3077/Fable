@@ -261,3 +261,25 @@
     animation: none;
   }
 }
+
+/* Pixel bloom twinkle: a few pixels briefly light up, then settle */
+@keyframes pixel-twinkle {
+  0%, 62%, 100% { opacity: 0; }
+  81% { opacity: 0.5; }
+}
+.pixel-twinkle {
+  opacity: 0;
+  animation: pixel-twinkle 4s ease-in-out infinite;
+}
+/* dimming pixels (tone 1) darken instead of brighten, for contrast */
+@keyframes pixel-dim {
+  0%, 62%, 100% { opacity: 0; }
+  81% { opacity: 0.3; }
+}
+.pixel-dim {
+  opacity: 0;
+  animation: pixel-dim 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-twinkle, .pixel-dim { animation: none; }
+}

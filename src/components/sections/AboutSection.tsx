@@ -1,11 +1,16 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import bloom24 from "@/data/pixel-blooms/stat-bloom-24hours.json";
+import bloom60k from "@/data/pixel-blooms/stat-bloom-60k.json";
+import bloom20 from "@/data/pixel-blooms/stat-bloom-20teams.json";
+import aboutBloom from "@/data/pixel-blooms/about-blue-bloom.json";
 import { ScheduleBlock } from "@/components/sections/ScheduleBlock";
 
 const STATS = [
   {
-    bloom: "/assets/stat-bloom-24hours.svg",
+    bloom: bloom24 as PixelBloomData,
     bloomClass: "w-[96px] h-[92px]",
     value: "24 hours",
     valueColor: "text-[#394b2d]",
@@ -13,7 +18,7 @@ const STATS = [
       "Fable: Chapter 01 will be conducted over a time-period of 24 hours",
   },
   {
-    bloom: "/assets/stat-bloom-60k.svg",
+    bloom: bloom60k as PixelBloomData,
     bloomClass: "w-[98px] h-[102px] rotate-[17deg]",
     value: "₹60k",
     valueColor: "text-[#704852]",
@@ -21,7 +26,7 @@ const STATS = [
       "A massive prize pool of 60k INR for the winners of Fable: Chapter 01",
   },
   {
-    bloom: "/assets/stat-bloom-20teams.svg",
+    bloom: bloom20 as PixelBloomData,
     bloomClass: "w-[88px] h-[92px]",
     value: "20 teams",
     valueColor: "text-[#385381]",
@@ -118,10 +123,9 @@ export function AboutSection() {
           data-scroll-swirl="7"
           className="hidden lg:block absolute lg:[--b:clamp(240px,15vw,420px)] w-(--b) h-(--b) top-[calc(var(--b)*-0.24)] right-[calc(var(--b)*-0.2)] pointer-events-none select-none"
         >
-          <img
-            alt=""
-            src="/assets/about-blue-bloom.svg"
-            className="size-full object-contain -rotate-[28.7deg]"
+          <PixelBloom
+            data={aboutBloom as PixelBloomData}
+            className="size-full -rotate-[28.7deg]"
           />
         </div>
 
@@ -238,11 +242,7 @@ export function AboutSection() {
                 className="flex flex-col items-center text-center md:items-start md:text-left"
               >
                 <div className="h-[92px] flex items-end justify-center md:justify-start mb-2">
-                  <img
-                    alt=""
-                    src={stat.bloom}
-                    className={`${stat.bloomClass} object-contain`}
-                  />
+                  <PixelBloom data={stat.bloom} className={stat.bloomClass} />
                 </div>
                 <div
                   className={`font-crimson-text font-semibold text-4xl sm:text-[44px] leading-none tracking-[-1.2px] mb-2 ${stat.valueColor}`}
