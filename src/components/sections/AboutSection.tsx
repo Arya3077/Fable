@@ -140,7 +140,7 @@ export function AboutSection() {
                   data-scroll-end="top 52%"
                   className="block sm:pl-12 lg:pl-28"
                 >
-                  Grown for
+                  Built for
                 </span>
                 <span
                   data-scroll-rise
@@ -151,7 +151,7 @@ export function AboutSection() {
                   data-scroll-end="top 48%"
                   className="block"
                 >
-                  spaces, people
+                  ideas, people
                 </span>
                 <span
                   data-scroll-rise
@@ -162,7 +162,7 @@ export function AboutSection() {
                   data-scroll-end="top 44%"
                   className="block sm:pl-12 lg:pl-28"
                 >
-                  and moments
+                  and possibilities
                 </span>
               </h2>
 

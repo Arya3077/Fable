@@ -247,7 +247,7 @@ export function HeroSection() {
                   href="#about"
                   className={cn(
                     buttonVariants(),
-                    "group h-auto bg-[#333333] hover:bg-[#1f1f1f] border border-dashed border-[#cfcfcf] rounded-[10.78px] text-[#ebeaea] font-space font-normal text-[clamp(13px,4vw,16px)] px-[4.5vw] py-[2.8vw] sm:text-xl sm:px-8 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)] hover:border-white active:translate-y-0 active:shadow-none",
+                    "group h-auto bg-[#333333] hover:bg-[#1f1f1f] border border-dashed border-[#cfcfcf] rounded-none! text-[#ebeaea] font-space font-normal text-[clamp(13px,4vw,16px)] px-[4.5vw] py-[2.8vw] sm:text-xl sm:px-8 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)] hover:border-white active:translate-y-0 active:shadow-none",
                     !showContent && "invisible",
                   )}
                 >
@@ -261,7 +261,7 @@ export function HeroSection() {
                   href="#tracks"
                   className={cn(
                     buttonVariants(),
-                    "group h-auto bg-[#e5e5e5] hover:bg-white border border-[#2e2e2e] rounded-[16px] text-[#2552f2] font-space font-normal text-[clamp(13px,4vw,16px)] px-[5.5vw] py-[2.8vw] sm:text-xl sm:px-9 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:border-[#2551f2] active:translate-y-0 active:shadow-none",
+                    "group h-auto bg-[#e5e5e5] hover:bg-white border border-[#2e2e2e] rounded-[16px]! text-[#2552f2] font-space font-normal text-[clamp(13px,4vw,16px)] px-[5.5vw] py-[2.8vw] sm:text-xl sm:px-9 sm:py-4 lg:text-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.18)] hover:border-[#2551f2] active:translate-y-0 active:shadow-none",
                     !showContent && "invisible",
                   )}
                 >
