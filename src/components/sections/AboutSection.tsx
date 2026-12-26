@@ -116,7 +116,7 @@ export function AboutSection() {
           aria-hidden="true"
           data-scroll-parallax="9"
           data-scroll-swirl="7"
-          className="hidden lg:block absolute -top-24 -right-20 w-[400px] h-[400px] pointer-events-none select-none"
+          className="hidden lg:block absolute lg:[--b:clamp(240px,15vw,420px)] w-(--b) h-(--b) top-[calc(var(--b)*-0.24)] right-[calc(var(--b)*-0.2)] pointer-events-none select-none"
         >
           <img
             alt=""
@@ -172,7 +172,7 @@ export function AboutSection() {
                 data-scroll-y="36"
                 data-scroll-scale="0.94"
                 data-scroll-origin="center center"
-                className="shrink-0 self-end sm:self-start lg:self-center sm:mr-38"
+                className="shrink-0 self-end sm:self-start lg:self-center lg:mr-[3vw]"
               >
                 <a
                   href="#faqs"

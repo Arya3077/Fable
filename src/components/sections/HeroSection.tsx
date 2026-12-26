@@ -251,7 +251,7 @@ export function HeroSection() {
                     !showContent && "invisible",
                   )}
                 >
-                  <span className="inline-block transition-transform duration-300 group-hover:tracking-[0.08em]">
+                  <span className="inline-block">
                     REGISTER
                   </span>
                 </a>
