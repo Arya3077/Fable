@@ -1,11 +1,9 @@
-import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
-import flower1 from "@/data/pixel-blooms/flower-1.json";
-import flower2 from "@/data/pixel-blooms/flower-2.json";
-import flower3 from "@/data/pixel-blooms/flower-3.json";
+import { BackToTopFlower } from "@/components/sections/BackToTopFlower";
+import { FooterMeadow } from "@/components/sections/FooterMeadow";
 const CONTACT_LINKS = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/fable.hack/",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -24,7 +22,7 @@ const CONTACT_LINKS = [
   },
   {
     label: "Mail",
-    href: "mailto:hello@fable.dev",
+    href: "mailto:mulearncemofficial@gmail.com",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -41,68 +39,27 @@ const CONTACT_LINKS = [
     ),
   },
   {
-    label: "Twitter",
-    href: "https://twitter.com/",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/mulearn-cem/home/",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.38 8.6 8.6 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.15 4.8a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.58 8.58 0 0 1 2 18.43a12.1 12.1 0 0 0 6.56 1.92c7.87 0 12.18-6.52 12.18-12.18 0-.19 0-.37-.01-.55A8.7 8.7 0 0 0 22.46 6Z" />
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
     ),
   },
 ] as const;
 
-const GARDEN_FLOWERS = [
-  { data: flower1 as PixelBloomData, shift: 6, className: "w-[68px] sm:w-[105px] lg:w-[120px]" },
-  { data: flower2 as PixelBloomData, shift: 10, className: "w-[62px] sm:w-[96px] lg:w-[110px]" },
-  { data: flower3 as PixelBloomData, shift: 14, className: "w-[56px] sm:w-[88px] lg:w-[100px]" },
-] as const;
-
 export function Footer() {
   return (
-    <footer className="relative w-full bg-[#2551f2] overflow-hidden px-5 sm:px-12 lg:px-20 pt-14 sm:pt-20 pb-8 sm:pb-10">
-      <div className="max-w-[1520px] w-full mx-auto">
-        {/* Top accent line + corner flower */}
-        <div className="flex items-center gap-6 mb-10 sm:mb-14">
-          <div
-            data-scroll-line
-            data-scroll-origin="left center"
-            className="h-[2px] flex-1 bg-[#ebebeb]/40"
-          />
-          <div
-            data-scroll-rise
-            data-scroll-y="24"
-            data-scroll-scale="0.65"
-            data-scroll-origin="center center"
-          >
-            <img
-              alt=""
-              src="/assets/corner-flower-blue.png"
-              className="size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 sm:gap-10">
-          <div>
-            <h2
-              data-scroll-rise
-              data-scroll-y="44"
-              data-scroll-scale="0.96"
-              data-scroll-origin="left center"
-              className="font-space font-normal text-[#ebebeb] text-5xl min-[400px]:text-6xl sm:text-7xl lg:text-[88px] leading-none tracking-[-0.04em]"
-            >
-              Fable
-            </h2>
-            <p
-              data-scroll-rise
-              data-scroll-y="28"
-              className="font-crimson-pro font-normal text-[#92b6ff] text-base sm:text-lg mt-2"
-            >
-              Chapter 01 — a 24-hour hackathon by μLearn CEM
+    <footer className="relative w-full bg-[#2551f2] overflow-hidden pt-8 sm:pt-10">
+      <div className="max-w-[1520px] w-full mx-auto px-5 sm:px-12 lg:px-20">
+        {/* Tagline + contact icons, with the back-to-top flower */}
+        <div className="flex items-start justify-between gap-4 sm:gap-6">
+          <div className="min-w-0 flex-1">
+            <p className="hidden sm:block font-crimson-pro font-normal text-[#92b6ff] text-base sm:text-lg">
+              Chapter 01 — a 24-hour hackathon by μLearn CEM | Sathwa’27
             </p>
-
-            {/* Contact icons */}
-            <div className="flex flex-nowrap items-center gap-4 sm:gap-5 mt-6 sm:mt-8">
+            <div className="flex flex-nowrap items-center gap-4 sm:gap-5 mt-1 sm:mt-6">
               {CONTACT_LINKS.map((link) => (
                 <a
                   key={link.label}
@@ -117,35 +74,34 @@ export function Footer() {
               ))}
             </div>
           </div>
+          <BackToTopFlower />
+        </div>
 
-          {/* 3-flower pixel garden from Fab Tracks */}
-          <div
-            aria-hidden="true"
-            className="flex items-end justify-center sm:justify-end -space-x-2 shrink-0 translate-y-[11px]"
-          >
-            {GARDEN_FLOWERS.map((flower) => (
-              <PixelBloom
-                key={flower.shift}
-                data={flower.data}
-                data-scroll-parallax={flower.shift}
-                className={`${flower.className} h-auto`}
-              />
-            ))}
+        {/* Giant wordmark, with the footer text lined up to the F's left edge and the e's right edge */}
+        <div className="[container-type:inline-size]">
+          <div className="pt-[4cqw]">
+            <div className="mx-auto w-fit">
+              <h2
+                aria-label="Fable"
+                className="font-space font-semibold text-[#ebebeb] text-[35.6cqw] leading-[0.78] tracking-[-0.06em] select-none whitespace-nowrap"
+              >
+                Fable
+              </h2>
+              <div className="pl-[2.3cqw] -mr-[0.8cqw] pt-4 sm:pt-6 pb-8 sm:pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6">
+                <p className="font-space text-[#ebebeb]/70 text-[11px] sm:text-xs tracking-[0.06em]">
+                  © 2026 Fable: Chapter 01 · μLearn CEM | Sathwa’27
+                </p>
+                <p className="hidden sm:block font-space text-[#ebebeb]/50 text-[11px] sm:text-xs tracking-[0.06em]">
+                  grown with pixels &amp; too much caffeine
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Bottom accent line + copyright */}
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
-          <div
-            data-scroll-line
-            data-scroll-origin="left center"
-            className="h-[2px] w-full sm:flex-1 bg-[#ebebeb]/40"
-          />
-          <p className="font-space text-[#ebebeb]/70 text-[11px] sm:text-xs tracking-[0.06em] shrink-0">
-            © 2026 Fable: Chapter 01 · μLearn CEM
-          </p>
-        </div>
       </div>
+
+      {/* Pixel meadow, full-bleed and pinned to the very bottom of the footer */}
+      <FooterMeadow />
     </footer>
   );
 }

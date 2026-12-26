@@ -288,3 +288,13 @@
 @keyframes dash-march {
   to { stroke-dashoffset: -13.64; }
 }
+
+/* Footer meadow: flowers sway gently; back-to-top flower does a full spin */
+@keyframes meadow-sway {
+  0%, 100% { transform: rotate(-2.6deg); }
+  50% { transform: rotate(2.6deg); }
+}
+@keyframes bloom-spin {
+  from { transform: rotate(0deg) scale(1.1); }
+  to { transform: rotate(360deg) scale(1.1); }
+}

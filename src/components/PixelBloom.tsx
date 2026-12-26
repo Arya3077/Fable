@@ -19,8 +19,9 @@ const SEAM = 0.06;
 export function PixelBloom({
   data,
   className,
+  twinkle = true,
   ...rest
-}: { data: PixelBloomData } & Omit<SVGProps<SVGSVGElement>, "viewBox">) {
+}: { data: PixelBloomData; twinkle?: boolean } & Omit<SVGProps<SVGSVGElement>, "viewBox">) {
   const { w, h, cw, ch, layers, twinkles } = data;
   return (
     <svg
@@ -38,7 +39,7 @@ export function PixelBloom({
           d={layer.cells.map(([x, y]) => `M${x} ${y}h${cw + SEAM}v${ch + SEAM}h${-cw - SEAM}z`).join("")}
         />
       ))}
-      {twinkles.map(([x, y, delay, dur, tone], i) => (
+      {twinkle && twinkles.map(([x, y, delay, dur, tone], i) => (
         <rect
           key={`${x}-${y}-${i}`}
           className={tone === 1 ? "pixel-dim" : "pixel-twinkle"}
