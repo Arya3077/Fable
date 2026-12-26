@@ -217,7 +217,7 @@ export function TracksSection() {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex gap-4 sm:gap-7 overflow-x-auto pl-5 sm:pl-20 lg:pl-28 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 lg:scroll-pl-28 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-4 sm:gap-7 overflow-x-auto pl-5 sm:pl-20 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {TRACKS.map((track, index) => (
             <div
@@ -262,7 +262,7 @@ export function TracksSection() {
         </div>
 
         {/* Progress Track Bar */}
-        <div className="px-5 sm:px-20 lg:px-28 mt-4">
+        <div className="px-5 sm:px-20 mt-4">
           <div className="w-full h-4 bg-[#d9d9d9] rounded-full overflow-hidden">
             <div
               className="h-full bg-[#2551f2] rounded-full transition-all duration-150"
@@ -273,7 +273,7 @@ export function TracksSection() {
       </div>
 
       {/* Bottom Title + Pixel Garden */}
-      <div className="relative z-10 w-full px-5 sm:px-20 lg:px-28 mt-10 sm:mt-14">
+      <div className="relative z-10 w-full px-5 sm:px-20 mt-10 sm:mt-14">
         <div className="relative flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
           <h2
             data-scroll-rise

@@ -40,7 +40,7 @@ export function FaqSection() {
     >
       <div className="max-w-[1520px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Left Heading */}
-        <div className="lg:col-span-5 flex flex-col items-start lg:items-center text-left lg:text-center">
+        <div className="lg:col-span-5 flex flex-col items-start text-left">
           <h2
             data-scroll-rise
             data-scroll-y="48"
