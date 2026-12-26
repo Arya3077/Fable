@@ -57,7 +57,12 @@ export function HomeShell() {
 
     const run = async () => {
       const minLoader = wait(2200);
-      await Promise.all([minLoader, ...HERO_IMAGES.map(preloadImage)]);
+      // Never let slow/stalled assets (e.g. on mobile networks) keep the loader up forever.
+      const images = Promise.race([
+        Promise.all(HERO_IMAGES.map(preloadImage)),
+        wait(6000),
+      ]);
+      await Promise.all([minLoader, images]);
       if (cancelled) return;
 
       // Reveal the grid/background first.

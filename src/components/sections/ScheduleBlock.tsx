@@ -11,6 +11,15 @@ const SCHEDULE = [
   { label: "Join us at Fable", date: "Jan 16-17" },
 ] as const;
 
+// Showcase background per stage: green while sprouting, shifting toward the bloom's pink/yellow.
+const STAGE_GRADIENTS = [
+  "linear-gradient(to bottom, #afe5a8, #eaffab 91%)",
+  "linear-gradient(to bottom, #b9e3a8, #f3f3b4 91%)",
+  "linear-gradient(to bottom, #cddfaa, #fbe7bd 91%)",
+  "linear-gradient(to bottom, #e6d0b6, #ffdcd0 91%)",
+  "linear-gradient(to bottom, #ffd0e4, #fff1c9 91%)",
+] as const;
+
 export function ScheduleBlock() {
   const [activePhase, setActivePhase] = useState(0);
   const activeStage = (activePhase + 1) as GrowthStage;
@@ -96,10 +105,21 @@ export function ScheduleBlock() {
             data-scroll-y="48"
             data-scroll-scale="0.94"
           >
-            <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] rounded-[32px] sm:rounded-[44px] lg:rounded-[56px] border-4 border-[#bd193a] bg-gradient-to-b from-[#afe5a8] to-[#eaffab] to-[91.222%] overflow-hidden flex items-center justify-center">
+            <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] rounded-[32px] sm:rounded-[44px] lg:rounded-[56px] border-4 border-[#bd193a] overflow-hidden flex items-center justify-center">
+              {STAGE_GRADIENTS.map((gradient, index) => (
+                <div
+                  key={index}
+                  aria-hidden="true"
+                  className="absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none"
+                  style={{
+                    backgroundImage: gradient,
+                    opacity: activePhase === index ? 1 : 0,
+                  }}
+                />
+              ))}
               <GrowthFlower
                 stage={activeStage}
-                className="size-[155px] sm:size-[190px] lg:size-[225px]"
+                className="relative size-[155px] sm:size-[190px] lg:size-[225px]"
               />
             </div>
             <div className="mt-4 sm:mt-5">
