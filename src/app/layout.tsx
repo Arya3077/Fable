@@ -31,10 +31,39 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const TITLE = "Fable: Chapter 01 — The Space Between Idea & Reality";
+const DESCRIPTION =
+  "Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn CEM, bringing builders together to create, collaborate, and explore what's possible.";
+
 export const metadata: Metadata = {
-  title: "Fable: Chapter 01 — The Space Between Idea & Reality",
-  description:
-    "Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn CEM, bringing builders together to create, collaborate, and explore what's possible.",
+  // Social images need an absolute URL. Set NEXT_PUBLIC_SITE_URL to the deployed domain.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: TITLE,
+  description: DESCRIPTION,
+  icons: {
+    icon: "/assets/fable-logogogo.png",
+    apple: "/assets/fable-logogogo.png",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Fable: Chapter 01",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/assets/meta-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Fable: Chapter 01",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/assets/meta-image.png"],
+  },
 };
 
 export default function RootLayout({
