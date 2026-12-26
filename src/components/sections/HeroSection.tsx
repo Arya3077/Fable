@@ -294,13 +294,10 @@ export function HeroSection() {
       >
         <div className="flex flex-col items-center">
           <img
-            alt="CE Muttathara Emblem"
-            src="/assets/ce-muttathara-emblem.png"
-            className="h-6 min-[360px]:h-8 sm:h-14 w-auto object-contain"
+            alt="Sathwa Logo"
+            src="/assets/sathwa-logo-white.png"
+            className="h-8 min-[360px]:h-10 sm:h-16 w-auto object-contain"
           />
-          <span className="font-jakarta text-white text-[7px] min-[360px]:text-[8px] sm:text-xs tracking-wide mt-1">
-            CE MUTTATHARA
-          </span>
         </div>
 
         <div className="flex flex-col items-end pb-1">

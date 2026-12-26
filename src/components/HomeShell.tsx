@@ -27,7 +27,7 @@ const HERO_IMAGES = [
   "/assets/hero-character-avatar.png",
   "/assets/hero-vine.svg",
   "/assets/headflower.svg",
-  "/assets/ce-muttathara-emblem.png",
+  "/assets/sathwa-logo-white.png",
   "/assets/mulearn-cem.svg",
 ];
 
