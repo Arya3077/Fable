@@ -128,9 +128,9 @@ export function AboutSection() {
         {/* Main Content */}
         <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col gap-4 lg:gap-14 my-auto">
           <div className="flex flex-col gap-2 lg:gap-6">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-4">
               {/* Staggered Display Headline */}
-              <h2 className="font-space font-normal text-[#393939] text-[2rem] min-[400px]:text-4xl sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
+              <h2 className="font-space font-normal text-[#393939] text-[50px] sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
                 <span
                   data-scroll-rise
                   data-scroll-y="48"
@@ -172,24 +172,41 @@ export function AboutSection() {
                 data-scroll-y="36"
                 data-scroll-scale="0.94"
                 data-scroll-origin="center center"
-                className="shrink-0 self-start lg:self-center sm:mr-38"
+                className="shrink-0 self-end sm:self-start lg:self-center sm:mr-38"
               >
                 <a
                   href="#faqs"
-                  className="group inline-flex items-center justify-between gap-2 sm:gap-8 bg-[#d9d9d9] border-[3px] border-dashed border-[#2551f2] rounded-full pl-6 sm:pl-9 pr-2.5 sm:pr-3 py-2 sm:py-2.5 hover:bg-[#d0d0d0] transition-colors"
+                  className="group relative inline-flex items-center justify-between gap-2 sm:gap-8 bg-[#d9d9d9] sm:border-[3px] sm:border-dashed border-[#2551f2] rounded-full w-[239px] h-[53px] pl-[26px] pr-2 sm:w-auto sm:h-auto sm:pl-9 sm:pr-3 sm:py-2.5 hover:bg-[#d0d0d0] transition-colors"
                 >
-                  <span className="font-space font-normal text-[#2551f2] text-2xl sm:text-4xl xl:text-[44px] leading-none tracking-[-0.05em]">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 239 53"
+                    className="pointer-events-none absolute inset-0 size-full sm:hidden"
+                  >
+                    <rect
+                      x="1.065"
+                      y="1.065"
+                      width="236.87"
+                      height="50.87"
+                      rx="25.435"
+                      fill="none"
+                      stroke="#2551f2"
+                      strokeWidth="2.13"
+                      strokeDasharray="6.82 6.82"
+                    />
+                  </svg>
+                  <span className="font-space font-normal text-[#2551f2] text-[28px] sm:text-4xl xl:text-[44px] leading-none tracking-[-0.05em]">
                     register
                   </span>
-                  <span className="flex items-center justify-center bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full w-20 sm:w-28 h-11 sm:h-14 transition-colors">
-                    <ArrowRight className="size-6 sm:size-8 stroke-[1.75]" />
+                  <span className="flex items-center justify-end pr-[13px] sm:pr-0 sm:justify-center bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full w-[74px] sm:w-28 h-[33px] sm:h-14 transition-colors">
+                    <ArrowRight className="size-[18px] sm:size-8 stroke-[2.75] sm:stroke-[1.75]" />
                   </span>
                 </a>
               </div>
             </div>
 
             {/* Right-aligned description */}
-            <div className="flex justify-end">
+            <div className="flex justify-end mt-6 sm:mt-0">
               <p
                 data-scroll-rise
                 data-scroll-y="30"
