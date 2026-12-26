@@ -24,7 +24,7 @@ const HERO_IMAGES = [
   "/assets/hero-leaf.svg",
   "/assets/hero-eyebrow-flower.png",
   "/assets/hero-shoulder-vine.svg",
-  "/assets/bottom-leaf-hero.svg",
+  "/assets/Bottom-leaf-hero.svg",
   "/assets/hero-character-avatar.png",
   "/assets/hero-vine.svg",
   "/assets/headflower.svg",

@@ -159,7 +159,7 @@ export function HeroSection() {
           {/* Bottom-left shoulder grass tufts */}
           <img
             alt=""
-            src="/assets/bottom-leaf-hero.svg"
+            src="/assets/Bottom-leaf-hero.svg"
             className="absolute left-[57%] bottom-0 w-[30.8%] h-[19.1%] object-contain origin-bottom animate-[hero-grass-breeze_6s_ease-in-out_infinite] motion-reduce:animate-none"
           />
           {/* Red avatar */}
