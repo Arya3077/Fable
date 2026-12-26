@@ -36,7 +36,7 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="relative min-h-svh w-full bg-[#ebebeb] px-5 sm:px-12 lg:px-20 pt-28 sm:pt-36 pb-16 sm:pb-24 flex items-center"
+      className="relative sm:min-h-svh w-full bg-[#ebebeb] px-5 sm:px-12 lg:px-20 pt-12 sm:pt-36 pb-12 sm:pb-24 flex items-start sm:items-center"
     >
       <div className="max-w-[1520px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Left Heading */}

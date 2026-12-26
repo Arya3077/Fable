@@ -204,6 +204,16 @@ export function TracksSection() {
 
       {/* Scrollable Track Cards + Progress Bar */}
       <div className="relative z-10 w-full mt-8">
+        {/* Mobile-only heading above the cards */}
+        <h2
+          data-scroll-rise
+          data-scroll-y="44"
+          data-scroll-scale="0.96"
+          data-scroll-origin="left center"
+          className="sm:hidden px-5 mb-6 text-left font-space font-normal text-black text-4xl min-[400px]:text-5xl leading-none tracking-[-0.03em]"
+        >
+          Fab Tracks
+        </h2>
         <div
           ref={scrollRef}
           onScroll={handleScroll}
@@ -270,7 +280,7 @@ export function TracksSection() {
             data-scroll-y="44"
             data-scroll-scale="0.96"
             data-scroll-origin="left center"
-            className="font-space font-normal text-black text-4xl min-[400px]:text-5xl sm:text-7xl lg:text-[88px] leading-none tracking-[-0.03em] pb-2 sm:pb-5"
+            className="hidden sm:block font-space font-normal text-black sm:text-7xl lg:text-[88px] leading-none tracking-[-0.03em] pb-2 sm:pb-5"
           >
             Fab Tracks
           </h2>
