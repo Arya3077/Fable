@@ -16,13 +16,19 @@ const FAQS = [
     id: "faq-2",
     question: "How many members can be in a team?",
     answer:
-      "You can team up with 2 to 4 builders. Solo hackers are also welcome to find teammates during the team-formation session before hacking begins.",
+      "Three's a team, four's a party, five's a crowd. Teams need a minimum of 3 members and a maximum of 4.",
   },
   {
     id: "faq-3",
     question: "Is there any registration fee?",
     answer:
-      "No! Fable: Chapter 01 is completely free for shortlisted teams, with meals, swag, and 24 hours of mentorship included.",
+      "Yep, ₹300 per head. But keep your wallet closed for now, we only collect it after you've been shortlisted. No shortlist, no payment.",
+  },
+  {
+    id: "faq-accommodation",
+    question: "Will accommodation be provided?",
+    answer:
+      "Yes! We've got a spot for power naps and energy breaks, because even great builders need to recharge.",
   },
   {
     id: "faq-4",
