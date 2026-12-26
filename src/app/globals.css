@@ -283,3 +283,8 @@
 @media (prefers-reduced-motion: reduce) {
   .pixel-twinkle, .pixel-dim { animation: none; }
 }
+
+/* Register pill: dashed border marches around the button (one dash cycle = 13.64) */
+@keyframes dash-march {
+  to { stroke-dashoffset: -13.64; }
+}

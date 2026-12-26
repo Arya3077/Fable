@@ -182,7 +182,7 @@ export function AboutSection() {
                   href="https://makemypass.com/event/fable-chapter-1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-colors [--s:1] sm:[--s:1.42] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
+                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-[background-color,transform] duration-150 active:scale-[0.96] [--s:1] sm:[--s:1.42] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
                 >
                   <svg
                     aria-hidden="true"
@@ -199,16 +199,29 @@ export function AboutSection() {
                       stroke="#2551f2"
                       strokeWidth="2.13"
                       strokeDasharray="6.82 6.82"
+                      className="motion-safe:animate-[dash-march_1.4s_linear_infinite]"
                     />
                   </svg>
                   <span className="font-space font-normal text-[#2551f2] text-[length:calc(var(--s)*28px)] leading-none tracking-[-0.05em]">
                     register
                   </span>
-                  <span className="flex items-center justify-end bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full transition-colors w-[calc(var(--s)*74px)] h-[calc(var(--s)*33px)] pr-[calc(var(--s)*13px)]">
-                    <ArrowRight
-                      className="stroke-[2.75]"
-                      style={{ width: "calc(var(--s) * 18px)", height: "calc(var(--s) * 18px)" }}
-                    />
+                  <span className="relative overflow-hidden bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full transition-colors w-[calc(var(--s)*74px)] h-[calc(var(--s)*33px)]">
+                    {/* On hover the arrow shoots out right while a fresh one slides in from the left */}
+                    <span className="absolute top-1/2 right-[calc(var(--s)*13px)] -translate-y-1/2 transition-transform duration-300 ease-in group-hover:translate-x-[calc(var(--s)*64px)]">
+                      <ArrowRight
+                        className="stroke-[2.75]"
+                        style={{ width: "calc(var(--s) * 18px)", height: "calc(var(--s) * 18px)" }}
+                      />
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1/2 right-[calc(var(--s)*13px)] -translate-y-1/2 -translate-x-[calc(var(--s)*64px)] transition-transform duration-300 ease-out delay-150 group-hover:translate-x-0"
+                    >
+                      <ArrowRight
+                        className="stroke-[2.75]"
+                        style={{ width: "calc(var(--s) * 18px)", height: "calc(var(--s) * 18px)" }}
+                      />
+                    </span>
                   </span>
                 </a>
               </div>
