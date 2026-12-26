@@ -29,8 +29,13 @@ export function useScrollAnimations(rootRef: RefObject<HTMLElement | null>) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    // Phone address bars slide in/out while scrolling and fire resize; don't recalc every trigger for that
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(root);
+
+    // Desktop: animations are tied to scroll position (scrubbed, bidirectional).
+    mm.add("(min-width: 768px)", () => {
       gsap.utils.toArray<HTMLElement>("[data-scroll-rise]", root).forEach((el) => {
         const ds = el.dataset;
         const y = Number(ds.scrollRiseY ?? 44);
@@ -116,7 +121,48 @@ export function useScrollAnimations(rootRef: RefObject<HTMLElement | null>) {
           },
         );
       });
-    }, root);
+    });
+
+    // Phones: touch scrolling runs on the compositor thread, so animations tied to scroll position
+    // arrive late and feel laggy. Play short one-shot animations as elements enter instead.
+    mm.add("(max-width: 767px)", () => {
+      gsap.utils.toArray<HTMLElement>("[data-scroll-rise]", root).forEach((el) => {
+        const ds = el.dataset;
+        gsap.fromTo(
+          el,
+          {
+            y: Math.min(Number(ds.scrollRiseY ?? 44), 32),
+            scale: Math.max(Number(ds.scrollRiseScale ?? 0.9), 0.94),
+            transformOrigin: ds.scrollOrigin || "center bottom",
+          },
+          {
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-scroll-line]", root).forEach((el) => {
+        const ds = el.dataset;
+        const vertical = ds.scrollLine === "vertical";
+        gsap.fromTo(
+          el,
+          vertical
+            ? { scaleY: 0.12, transformOrigin: ds.scrollOrigin || "center top" }
+            : { scaleX: 0.12, transformOrigin: ds.scrollOrigin || "left center" },
+          {
+            ...(vertical ? { scaleY: 1 } : { scaleX: 1 }),
+            duration: 0.9,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 95%", once: true },
+          },
+        );
+      });
+      // Parallax drift and swirl rotation are skipped on phones.
+    });
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
@@ -124,7 +170,7 @@ export function useScrollAnimations(rootRef: RefObject<HTMLElement | null>) {
 
     return () => {
       window.removeEventListener("load", refresh);
-      ctx.revert();
+      mm.revert();
     };
   }, [rootRef]);
 }

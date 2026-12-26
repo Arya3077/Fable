@@ -79,7 +79,7 @@ export function Navbar() {
       >
       <nav
         aria-label="Primary Navigation"
-        className="flex items-center justify-between gap-2 bg-[#ebebeb]/95 backdrop-blur-md rounded-full px-3 sm:px-8 py-2 sm:py-3 shadow-[0_8px_32px_rgba(37,81,242,0.18)] border border-white/60"
+        className="flex items-center justify-between gap-2 bg-[#ebebeb]/95 md:backdrop-blur-md rounded-full px-3 sm:px-8 py-2 sm:py-3 shadow-[0_8px_32px_rgba(37,81,242,0.18)] border border-white/60"
       >
         <a
           href="#home"
@@ -158,7 +158,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Mobile Navigation"
-          className="mt-2 flex flex-col gap-1 rounded-[28px] border border-white/60 bg-[#ebebeb]/95 backdrop-blur-md p-2.5 shadow-[0_8px_32px_rgba(37,81,242,0.18)]"
+          className="mt-2 flex flex-col gap-1 rounded-[28px] border border-white/60 bg-[#ebebeb]/95 md:backdrop-blur-md p-2.5 shadow-[0_8px_32px_rgba(37,81,242,0.18)]"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id;

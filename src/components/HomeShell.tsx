@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { TwinkleGovernor } from "@/components/TwinkleGovernor";
 import { useScrollAnimations } from "@/hooks/useScrollAnimations";
 import { Navbar } from "@/components/Navbar";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -127,6 +128,7 @@ export function HomeShell() {
         </div>
 
         <Navbar />
+        <TwinkleGovernor />
         <main>
           <HeroSection />
           <AboutSection />

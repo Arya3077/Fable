@@ -26,6 +26,7 @@ export function PixelBloom({
   return (
     <svg
       aria-hidden="true"
+      data-twinkle={twinkle ? "" : undefined}
       viewBox={`0 0 ${w} ${h}`}
       preserveAspectRatio="xMidYMid meet"
       shapeRendering="crispEdges"

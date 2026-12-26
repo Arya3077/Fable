@@ -34,7 +34,10 @@ export function FooterMeadow() {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root) return;
+    // The cursor lean is mouse-only; skip it on touch screens and for reduced motion
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: none)").matches) return;
 
     const items = Array.from(root.querySelectorAll<HTMLElement>("[data-lean]"));
     let frame = 0;

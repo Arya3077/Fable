@@ -298,3 +298,9 @@
   from { transform: rotate(0deg) scale(1.1); }
   to { transform: rotate(360deg) scale(1.1); }
 }
+
+/* Off-screen flowers don't twinkle (set by TwinkleGovernor) */
+svg[data-paused] .pixel-twinkle,
+svg[data-paused] .pixel-dim {
+  animation-play-state: paused;
+}
