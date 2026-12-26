@@ -175,7 +175,9 @@ export function AboutSection() {
                 className="shrink-0 self-end sm:self-start lg:self-center lg:mr-[3vw]"
               >
                 <a
-                  href="#faqs"
+                  href="https://makemypass.com/event/fable-chapter-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-colors [--s:1] sm:[--s:1.42] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
                 >
                   <svg
