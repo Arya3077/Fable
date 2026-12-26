@@ -196,15 +196,16 @@ export function TracksSection() {
           className="flex gap-4 sm:gap-7 overflow-x-auto pl-5 sm:pl-20 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {TRACKS.map((track, index) => (
-            <div
-              key={track.title}
-              data-scroll-rise
-              data-scroll-y="50"
-              data-scroll-scale="0.94"
-              data-scroll-start={`top ${96 - index * 2}%`}
-              data-scroll-end={`top ${48 - index * 2}%`}
-              className="shrink-0 snap-start"
-            >
+            // The snap target stays untransformed; the rise/scale animation runs on the inner wrapper.
+            // Otherwise scroll-snap re-measures the scaled card and nudges the carousel sideways.
+            <div key={track.title} className="shrink-0 snap-start">
+              <div
+                data-scroll-rise
+                data-scroll-y="50"
+                data-scroll-scale="0.94"
+                data-scroll-start={`top ${96 - index * 2}%`}
+                data-scroll-end={`top ${48 - index * 2}%`}
+              >
               <button
                 type="button"
                 onClick={() => setSelectedTrack(track)}
@@ -233,6 +234,7 @@ export function TracksSection() {
                   {track.title}
                 </h3>
               </button>
+              </div>
             </div>
           ))}
         </div>
