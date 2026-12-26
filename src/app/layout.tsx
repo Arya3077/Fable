@@ -36,8 +36,8 @@ const DESCRIPTION =
   "Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn CEM, bringing builders together to create, collaborate, and explore what's possible.";
 
 export const metadata: Metadata = {
-  // Social images need an absolute URL. Set NEXT_PUBLIC_SITE_URL to the deployed domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Social images need an absolute URL. Override with NEXT_PUBLIC_SITE_URL (e.g. for a custom domain).
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://fable-chapter-01.vercel.app"),
   title: TITLE,
   description: DESCRIPTION,
   icons: {
