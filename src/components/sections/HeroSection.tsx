@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import headFlower from "@/data/pixel-blooms/headflower.json";
 import heroFlower from "@/data/pixel-blooms/hero-flower.json";
 import { useIntroPhase } from "@/components/HomeShell";
 import { buttonVariants } from "@/components/ui/button";
@@ -176,10 +177,9 @@ export function HeroSection() {
             className="absolute left-0 top-[37.2%] w-[25.2%] h-[51.8%] object-contain origin-bottom animate-[hero-breeze_5s_ease-in-out_infinite] motion-reduce:animate-none"
           />
           {/* Head flowers (pink, red & blue pixel art) */}
-          <img
-            alt=""
-            src="/assets/headflower.svg"
-            className="absolute left-[-30%] top-[7.2%] w-[89.6%] max-w-none h-[58.7%] object-contain origin-bottom-right animate-[hero-breeze_5s_ease-in-out_infinite] motion-reduce:animate-none"
+          <PixelBloom
+            data={headFlower as PixelBloomData}
+            className="absolute left-[-30%] top-[7.2%] w-[89.6%] max-w-none h-[58.7%] origin-bottom-right animate-[hero-breeze_5s_ease-in-out_infinite] motion-reduce:animate-none"
           />
         </div>
       </div>

@@ -1,3 +1,6 @@
+import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import scheduleBloom from "@/data/pixel-blooms/schedule-bloom.json";
+
 export type GrowthStage = 1 | 2 | 3 | 4 | 5;
 
 const STAGE_CONFIG: Record<
@@ -76,9 +79,8 @@ export function GrowthFlower({
 
       {/* Complete flower at the final phase, using the Figma bloom asset */}
       {config.bloom && (
-        <img
-          alt=""
-          src="/assets/schedule-bloom.svg"
+        <PixelBloom
+          data={scheduleBloom as PixelBloomData}
           className="absolute left-[8%] top-0 w-[84%] h-auto"
         />
       )}

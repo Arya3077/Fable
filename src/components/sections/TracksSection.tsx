@@ -1,6 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import flower1 from "@/data/pixel-blooms/flower-1.json";
+import flower2 from "@/data/pixel-blooms/flower-2.json";
+import flower3 from "@/data/pixel-blooms/flower-3.json";
 import { ArrowUpRight, Sparkles, Trophy, Users, X } from "lucide-react";
 import {
   Dialog,
@@ -290,23 +294,20 @@ export function TracksSection() {
             aria-hidden="true"
             className="flex items-end justify-center sm:justify-end -space-x-2 shrink-0 sm:pr-10 lg:pr-16 translate-y-[11px]"
           >
-            <img
-              alt=""
-              src="/assets/flower-1.svg"
+            <PixelBloom
+              data={flower1 as PixelBloomData}
               data-scroll-parallax="6"
-              className="w-[68px] sm:w-[105px] lg:w-[120px] h-auto object-contain object-bottom"
+              className="w-[68px] sm:w-[105px] lg:w-[120px] h-auto"
             />
-            <img
-              alt=""
-              src="/assets/flower-2.svg"
+            <PixelBloom
+              data={flower2 as PixelBloomData}
               data-scroll-parallax="10"
-              className="w-[62px] sm:w-[96px] lg:w-[110px] h-auto object-contain object-bottom"
+              className="w-[62px] sm:w-[96px] lg:w-[110px] h-auto"
             />
-            <img
-              alt=""
-              src="/assets/flower-3.svg"
+            <PixelBloom
+              data={flower3 as PixelBloomData}
               data-scroll-parallax="14"
-              className="w-[56px] sm:w-[88px] lg:w-[100px] h-auto object-contain object-bottom"
+              className="w-[56px] sm:w-[88px] lg:w-[100px] h-auto"
             />
           </div>
         </div>

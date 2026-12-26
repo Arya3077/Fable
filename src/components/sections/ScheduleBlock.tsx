@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import scheduleBloom from "@/data/pixel-blooms/schedule-bloom.json";
 import { GrowthFlower, type GrowthStage } from "@/components/sections/GrowthFlower";
 
 const SCHEDULE = [
@@ -27,10 +29,8 @@ export function ScheduleBlock() {
   return (
     <div className="relative min-h-svh w-full bg-[#2551f2] overflow-hidden px-5 sm:px-12 lg:px-20 pt-28 sm:pt-36 pb-16 sm:pb-20 flex flex-col justify-center">
       {/* Decorative Bloom, matching the corner-flower scale of other sections */}
-      <img
-        alt=""
-        aria-hidden="true"
-        src="/assets/schedule-bloom.svg"
+      <PixelBloom
+        data={scheduleBloom as PixelBloomData}
         data-scroll-parallax="12"
         data-scroll-swirl="9"
         className="pointer-events-none select-none absolute -top-16 -right-12 w-[170px] sm:-top-20 sm:-right-16 sm:w-[240px] lg:-top-24 lg:-right-20 lg:w-[340px] h-auto"

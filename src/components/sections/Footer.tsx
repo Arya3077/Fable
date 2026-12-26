@@ -1,3 +1,7 @@
+import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
+import flower1 from "@/data/pixel-blooms/flower-1.json";
+import flower2 from "@/data/pixel-blooms/flower-2.json";
+import flower3 from "@/data/pixel-blooms/flower-3.json";
 const CONTACT_LINKS = [
   {
     label: "Instagram",
@@ -48,9 +52,9 @@ const CONTACT_LINKS = [
 ] as const;
 
 const GARDEN_FLOWERS = [
-  { src: "/assets/flower-1.svg", shift: 6, className: "w-[68px] sm:w-[105px] lg:w-[120px]" },
-  { src: "/assets/flower-2.svg", shift: 10, className: "w-[62px] sm:w-[96px] lg:w-[110px]" },
-  { src: "/assets/flower-3.svg", shift: 14, className: "w-[56px] sm:w-[88px] lg:w-[100px]" },
+  { data: flower1 as PixelBloomData, shift: 6, className: "w-[68px] sm:w-[105px] lg:w-[120px]" },
+  { data: flower2 as PixelBloomData, shift: 10, className: "w-[62px] sm:w-[96px] lg:w-[110px]" },
+  { data: flower3 as PixelBloomData, shift: 14, className: "w-[56px] sm:w-[88px] lg:w-[100px]" },
 ] as const;
 
 export function Footer() {
@@ -120,12 +124,11 @@ export function Footer() {
             className="flex items-end justify-center sm:justify-end -space-x-2 shrink-0 translate-y-[11px]"
           >
             {GARDEN_FLOWERS.map((flower) => (
-              <img
-                key={flower.src}
-                alt=""
-                src={flower.src}
+              <PixelBloom
+                key={flower.shift}
+                data={flower.data}
                 data-scroll-parallax={flower.shift}
-                className={`${flower.className} h-auto object-contain object-bottom`}
+                className={`${flower.className} h-auto`}
               />
             ))}
           </div>

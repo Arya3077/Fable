@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, SVGProps } from "react";
 
 export type PixelBloomData = {
   w: number;
@@ -19,10 +19,8 @@ const SEAM = 0.06;
 export function PixelBloom({
   data,
   className,
-}: {
-  data: PixelBloomData;
-  className?: string;
-}) {
+  ...rest
+}: { data: PixelBloomData } & Omit<SVGProps<SVGSVGElement>, "viewBox">) {
   const { w, h, cw, ch, layers, twinkles } = data;
   return (
     <svg
@@ -31,6 +29,7 @@ export function PixelBloom({
       preserveAspectRatio="xMidYMid meet"
       shapeRendering="crispEdges"
       className={className}
+      {...rest}
     >
       {layers.map((layer, i) => (
         <path
