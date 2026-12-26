@@ -130,7 +130,7 @@ export function AboutSection() {
           <div className="flex flex-col gap-2 lg:gap-6">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-4">
               {/* Staggered Display Headline */}
-              <h2 className="font-space font-normal text-[#393939] text-[50px] sm:text-6xl xl:text-[84px] leading-[1.04] tracking-[-0.05em]">
+              <h2 className="font-space font-normal text-[#393939] text-[50px] sm:text-6xl xl:text-[90px] leading-[1.04] tracking-[-0.05em]">
                 <span
                   data-scroll-rise
                   data-scroll-y="48"
@@ -176,12 +176,12 @@ export function AboutSection() {
               >
                 <a
                   href="#faqs"
-                  className="group relative inline-flex items-center justify-between gap-2 sm:gap-8 bg-[#d9d9d9] sm:border-[3px] sm:border-dashed border-[#2551f2] rounded-full w-[239px] h-[53px] pl-[26px] pr-2 sm:w-auto sm:h-auto sm:pl-9 sm:pr-3 sm:py-2.5 hover:bg-[#d0d0d0] transition-colors"
+                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-colors [--s:1] sm:[--s:1.42] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
                 >
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 239 53"
-                    className="pointer-events-none absolute inset-0 size-full sm:hidden"
+                    className="pointer-events-none absolute inset-0 size-full"
                   >
                     <rect
                       x="1.065"
@@ -195,11 +195,14 @@ export function AboutSection() {
                       strokeDasharray="6.82 6.82"
                     />
                   </svg>
-                  <span className="font-space font-normal text-[#2551f2] text-[28px] sm:text-4xl xl:text-[44px] leading-none tracking-[-0.05em]">
+                  <span className="font-space font-normal text-[#2551f2] text-[length:calc(var(--s)*28px)] leading-none tracking-[-0.05em]">
                     register
                   </span>
-                  <span className="flex items-center justify-end pr-[13px] sm:pr-0 sm:justify-center bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full w-[74px] sm:w-28 h-[33px] sm:h-14 transition-colors">
-                    <ArrowRight className="size-[18px] sm:size-8 stroke-[2.75] sm:stroke-[1.75]" />
+                  <span className="flex items-center justify-end bg-[#2551f2] group-hover:bg-[#1b41cf] text-white rounded-full transition-colors w-[calc(var(--s)*74px)] h-[calc(var(--s)*33px)] pr-[calc(var(--s)*13px)]">
+                    <ArrowRight
+                      className="stroke-[2.75]"
+                      style={{ width: "calc(var(--s) * 18px)", height: "calc(var(--s) * 18px)" }}
+                    />
                   </span>
                 </a>
               </div>

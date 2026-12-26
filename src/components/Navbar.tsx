@@ -128,9 +128,9 @@ export function Navbar() {
             href="#about"
             onClick={() => setMenuOpen(false)}
             aria-label="Register for Fable Chapter 01"
-            className="flex items-center justify-center bg-[#2551f2] hover:bg-[#1b41cf] text-white rounded-full w-12 sm:w-20 h-9 sm:h-11 transition-colors shrink-0"
+            className="flex items-center justify-end pr-2.5 sm:pr-4 bg-[#2551f2] hover:bg-[#1b41cf] text-white rounded-full w-12 sm:w-20 h-9 sm:h-11 transition-colors shrink-0"
           >
-            <ArrowRight className="size-4 sm:size-6 stroke-[1.75]" />
+            <ArrowRight className="size-[18px] sm:size-6 stroke-[2.75]" />
           </a>
         </div>
       </nav>
