@@ -58,18 +58,25 @@ export function Navbar() {
   }, []);
 
   return (
+    // Full-width, click-through container. Its width is the reference for `cqw`, so the bar inside
+    // can slide between centered and left-aligned with a transform only (smooth, no layout work).
     <header
       aria-hidden={!showNav}
       className={cn(
-        "fixed top-4 sm:top-5 md:top-8 z-50 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-[897px] ease-out",
+        "fixed inset-x-0 top-4 sm:top-5 md:top-8 z-50 pointer-events-none [container-type:inline-size] ease-out",
         showNav
-          ? "translate-y-0 opacity-100 transition-all duration-700"
-          : "pointer-events-none -translate-y-6 opacity-0 transition-all duration-500",
-        active === "home"
-          ? "left-1/2 -translate-x-1/2 md:left-8 lg:left-12 md:translate-x-0"
-          : "left-1/2 -translate-x-1/2"
+          ? "translate-y-0 opacity-100 transition-[translate,opacity] duration-700"
+          : "-translate-y-6 opacity-0 transition-[translate,opacity] duration-500"
       )}
     >
+      <div
+        className={cn(
+          "mx-auto w-(--nav-w) [--nav-w:min(calc(100cqw-1.5rem),897px)] sm:[--nav-w:min(calc(100cqw-2rem),897px)] [--nav-left:2rem] lg:[--nav-left:3rem] transition-[translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate]",
+          showNav && "pointer-events-auto",
+          active === "home" &&
+            "md:[translate:calc(var(--nav-left)-(100cqw-var(--nav-w))/2)_0]"
+        )}
+      >
       <nav
         aria-label="Primary Navigation"
         className="flex items-center justify-between gap-2 bg-[#ebebeb]/95 backdrop-blur-md rounded-full px-3 sm:px-8 py-2 sm:py-3 shadow-[0_8px_32px_rgba(37,81,242,0.18)] border border-white/60"
@@ -175,6 +182,7 @@ export function Navbar() {
             );
           })}
         </nav>
+      </div>
       </div>
     </header>
   );
