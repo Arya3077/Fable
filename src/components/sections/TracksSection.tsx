@@ -175,7 +175,7 @@ export function TracksSection() {
       {/* Top-left corner accent */}
       <div
         aria-hidden="true"
-        className="hidden md:flex items-center gap-6 absolute top-7 left-6 pointer-events-none select-none"
+        className="flex items-center gap-6 absolute top-7 left-6 pointer-events-none select-none"
       >
         <div
           data-scroll-rise
@@ -183,12 +183,16 @@ export function TracksSection() {
           data-scroll-scale="0.65"
           data-scroll-origin="center center"
         >
-          <img alt="" src="/assets/corner-flower-blue.png" className="size-[22px]" />
+          <img
+            alt=""
+            src="/assets/corner-flower-blue.png"
+            className="size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
+          />
         </div>
         <div
           data-scroll-line
           data-scroll-origin="left center"
-          className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60"
+          className="h-[2px] w-[150px] sm:w-[220px] lg:w-[280px] bg-[#b8668f]/60"
         />
       </div>
       <div
