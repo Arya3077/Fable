@@ -71,7 +71,7 @@ export function FaqSection() {
                 data-scroll-scale="0.97"
                 data-scroll-start={`top ${96 - index * 2}%`}
                 data-scroll-end={`top ${55 - index * 2}%`}
-                className="border-b border-[#b5b5b5] py-4 sm:py-6"
+                className="border-b border-[#d0d0d0] py-4 sm:py-6"
               >
                 <AccordionTrigger className="gap-4 font-space font-normal text-base min-[400px]:text-lg sm:text-xl xl:text-2xl leading-tight tracking-[-0.02em] text-black hover:no-underline py-2 items-center [&_[data-slot=accordion-trigger-icon]]:size-5 [&_[data-slot=accordion-trigger-icon]]:text-black">
                   {faq.question}
