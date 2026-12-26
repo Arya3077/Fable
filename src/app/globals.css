@@ -304,3 +304,10 @@ svg[data-paused] .pixel-twinkle,
 svg[data-paused] .pixel-dim {
   animation-play-state: paused;
 }
+
+/* Touch devices: no repaint-heavy animation while the page is scrolling (set by TwinkleGovernor) */
+html[data-scrolling] .pixel-twinkle,
+html[data-scrolling] .pixel-dim,
+html[data-scrolling] .dash-march {
+  animation-play-state: paused;
+}

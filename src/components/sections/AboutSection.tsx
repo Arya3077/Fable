@@ -199,7 +199,7 @@ export function AboutSection() {
                       stroke="#2551f2"
                       strokeWidth="2.13"
                       strokeDasharray="6.82 6.82"
-                      className="motion-safe:animate-[dash-march_1.4s_linear_infinite]"
+                      className="dash-march motion-safe:animate-[dash-march_1.4s_linear_infinite]"
                     />
                   </svg>
                   <span className="font-space font-normal text-[#2551f2] text-[length:calc(var(--s)*28px)] leading-none tracking-[-0.05em]">
