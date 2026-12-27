@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Footer } from "@/components/sections/Footer";
+import { OrganizersSection } from "@/components/sections/OrganizersSection";
 import { PrizeSection } from "@/components/sections/PrizeSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TracksSection } from "@/components/sections/TracksSection";
@@ -136,6 +137,7 @@ export function HomeShell() {
           <TracksSection />
           <PrizeSection />
           <FaqSection />
+          <OrganizersSection />
         </main>
         <Footer />
       </div>

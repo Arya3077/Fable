@@ -53,13 +53,10 @@ export function Footer() {
   return (
     <footer className="relative w-full bg-[#2551f2] overflow-hidden pt-8 sm:pt-10">
       <div className="max-w-[1520px] w-full mx-auto px-5 sm:px-12 lg:px-20">
-        {/* Tagline + contact icons, with the back-to-top flower */}
+        {/* Contact icons, with the back-to-top flower */}
         <div className="flex items-start justify-between gap-4 sm:gap-6">
           <div className="min-w-0 flex-1">
-            <p className="hidden sm:block font-crimson-pro font-normal text-[#92b6ff] text-base sm:text-lg">
-              Chapter 01 — a 24-hour hackathon by μLearn CEM | Sathwa’27
-            </p>
-            <div className="flex flex-nowrap items-center gap-4 sm:gap-5 mt-1 sm:mt-6">
+            <div className="flex flex-nowrap items-center gap-4 sm:gap-5 mt-1 sm:mt-0">
               {CONTACT_LINKS.map((link) => (
                 <a
                   key={link.label}
