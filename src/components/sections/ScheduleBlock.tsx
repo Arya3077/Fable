@@ -38,13 +38,13 @@ const SCHEDULE = [
   },
 ] as const;
 
-// Showcase background per stage: green while sprouting, shifting toward the bloom's pink/yellow.
+// Showcase background per stage: soft blue tints that drift toward the brand pink as the flower blooms.
 const STAGE_GRADIENTS = [
-  "linear-gradient(to bottom, #afe5a8, #eaffab 91%)",
-  "linear-gradient(to bottom, #b9e3a8, #f3f3b4 91%)",
-  "linear-gradient(to bottom, #cddfaa, #fbe7bd 91%)",
-  "linear-gradient(to bottom, #e6d0b6, #ffdcd0 91%)",
-  "linear-gradient(to bottom, #ffd0e4, #fff1c9 91%)",
+  "linear-gradient(to bottom, #c9dbff, #eef3ff 91%)",
+  "linear-gradient(to bottom, #d0d8ff, #f1eeff 91%)",
+  "linear-gradient(to bottom, #dbd3ff, #f6eaff 91%)",
+  "linear-gradient(to bottom, #e9cfff, #fbe6fa 91%)",
+  "linear-gradient(to bottom, #f8afff, #ffeaf6 91%)",
 ] as const;
 
 export function ScheduleBlock() {
@@ -84,9 +84,8 @@ export function ScheduleBlock() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)] gap-8 lg:gap-12 items-start">
           {/* Interactive timeline */}
-          <ol className="flex flex-col gap-2.5 sm:gap-3">
+          <ol className="flex flex-col gap-1 sm:gap-2">
             {SCHEDULE.map((item, index) => {
-              const isCurrent = index === 0;
               const isActive = activePhase === index;
               return (
                 <li key={item.label}>
@@ -94,20 +93,19 @@ export function ScheduleBlock() {
                     type="button"
                     onClick={() => setActivePhase(index)}
                     aria-pressed={isActive}
-                    className={`w-full flex items-center justify-between gap-2 rounded-[20px] border h-[64px] sm:h-[74px] lg:h-[84px] px-4 sm:px-6 lg:pl-9 lg:pr-6 text-left cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eaffab] ${
-                      isCurrent
-                        ? "bg-[#e5e5e5] border-[#2e2e2e] rounded-[100px] text-[#2552f2]"
-                        : "border-white text-[#92b6ff] hover:bg-white/10"
-                    } ${isActive ? "ring-2 ring-[#eaffab] ring-offset-2 ring-offset-[#2551f2]" : ""}`}
+                    className={`w-full flex items-center justify-between gap-4 rounded-[24px] px-4 sm:px-7 py-3.5 sm:py-5 text-left cursor-pointer transition-[background-color,color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#eaffab] ${
+                      isActive
+                        ? "bg-white/15 text-white"
+                        : "text-white/45 hover:text-white/80 hover:bg-white/5"
+                    }`}
                   >
-                    <span className="font-crimson-pro font-normal text-lg sm:text-2xl lg:text-[32px] leading-none tracking-[-0.02em]">
+                    <span className="font-crimson-pro font-normal text-3xl sm:text-4xl lg:text-[40px] xl:text-5xl leading-none tracking-[-0.03em]">
                       {item.label}
+                      <sup className="ml-1.5 align-super font-space text-[10px] sm:text-xs tracking-normal">
+                        0{index + 1}
+                      </sup>
                     </span>
-                    <span
-                      className={`font-crimson-pro font-normal text-xs sm:text-base lg:text-xl leading-none tracking-[-0.06em] whitespace-nowrap shrink-0 ${
-                        isCurrent ? "text-[#2552f2]" : "text-white"
-                      }`}
-                    >
+                    <span className="font-space text-xs sm:text-base lg:text-lg leading-none whitespace-nowrap shrink-0 tracking-[-0.02em]">
                       {item.date}
                     </span>
                   </button>
@@ -122,7 +120,7 @@ export function ScheduleBlock() {
             data-scroll-y="48"
             data-scroll-scale="0.94"
           >
-            <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] rounded-[32px] sm:rounded-[44px] lg:rounded-[56px] border-4 border-[#bd193a] overflow-hidden flex items-center justify-center">
+            <div className="relative h-[260px] sm:h-[320px] lg:h-[380px] rounded-[20px] sm:rounded-[26px] lg:rounded-[32px] overflow-hidden flex items-center justify-center">
               {STAGE_GRADIENTS.map((gradient, index) => (
                 <div
                   key={index}
