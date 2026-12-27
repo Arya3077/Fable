@@ -13,6 +13,12 @@ const FAQS = [
       "Well, unless you’re an alien, everyone is welcome at Fable. Builders, enthusiasts, big-brained idea cooking nerds, this is your event.",
   },
   {
+    id: "faq-offline",
+    question: "Is this an online or offline event?",
+    answer:
+      "Offline, all the way. Pack your laptop, not your pajamas. Wi-Fi can’t hand you a slice of pizza, so you’ll have to show up in person.",
+  },
+  {
     id: "faq-2",
     question: "How many members can be in a team?",
     answer:
@@ -26,9 +32,9 @@ const FAQS = [
   },
   {
     id: "faq-accommodation",
-    question: "Will accommodation be provided?",
+    question: "Will accommodation and food be provided?",
     answer:
-      "Yes! We've got a spot for power naps and energy breaks, because even great builders need to recharge.",
+      "Yes to both! You get a spot for power naps and energy breaks, plus food to keep the code flowing, because even great builders need to recharge.",
   },
   {
     id: "faq-4",
