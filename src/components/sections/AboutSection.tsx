@@ -55,20 +55,20 @@ export function AboutSection() {
             <img
               alt=""
               src="/assets/corner-flower-blue.png"
-              className="size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
+              className="size-[22px] md:size-[16px] lg:size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
             />
           </div>
           <div
             data-scroll-line
             data-scroll-origin="left center"
-            className="h-[2px] w-[150px] sm:w-[220px] lg:w-[280px] bg-[#b8668f]/60"
+            className="h-[2px] w-[150px] sm:w-[220px] md:w-[130px] lg:w-[280px] bg-[#b8668f]/60"
           />
         </div>
         <div
           aria-hidden="true"
           data-scroll-line="vertical"
           data-scroll-origin="center top"
-          className="hidden md:block absolute top-20 left-[34px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
+          className="hidden md:block absolute top-20 left-[34px] w-[2px] h-[130px] lg:h-[240px] bg-[#b8668f]/60 pointer-events-none"
         />
         <div
           aria-hidden="true"
@@ -83,7 +83,7 @@ export function AboutSection() {
             <img
               alt=""
               src="/assets/corner-flower-blue.png"
-              className="size-[22px] rotate-180"
+              className="size-[22px] md:size-[16px] lg:size-[22px] rotate-180"
             />
           </div>
         </div>
@@ -94,7 +94,7 @@ export function AboutSection() {
           <div
             data-scroll-line
             data-scroll-origin="right center"
-            className="h-[2px] w-[220px] lg:w-[280px] bg-[#b8668f]/60"
+            className="h-[2px] w-[130px] lg:w-[280px] bg-[#b8668f]/60"
           />
           <div
             data-scroll-rise
@@ -105,7 +105,7 @@ export function AboutSection() {
             <img
               alt=""
               src="/assets/corner-flower-blue.png"
-              className="size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
+              className="size-[22px] md:size-[16px] lg:size-[22px] motion-safe:animate-[spin_10s_linear_infinite]"
             />
           </div>
         </div>
@@ -113,7 +113,7 @@ export function AboutSection() {
           aria-hidden="true"
           data-scroll-line="vertical"
           data-scroll-origin="center bottom"
-          className="hidden md:block absolute bottom-20 right-[42px] w-[2px] h-[240px] bg-[#b8668f]/60 pointer-events-none"
+          className="hidden md:block absolute bottom-20 right-[42px] w-[2px] h-[130px] lg:h-[240px] bg-[#b8668f]/60 pointer-events-none"
         />
 
         {/* Top-right blue pixel flower */}
@@ -121,7 +121,7 @@ export function AboutSection() {
           aria-hidden="true"
           data-scroll-parallax="9"
           data-scroll-swirl="7"
-          className="hidden lg:block absolute lg:[--b:clamp(240px,15vw,420px)] w-(--b) h-(--b) top-[calc(var(--b)*-0.24)] right-[calc(var(--b)*-0.2)] pointer-events-none select-none"
+          className="hidden md:block absolute [--b:clamp(110px,14vw,420px)] lg:[--b:clamp(240px,15vw,420px)] w-(--b) h-(--b) top-[calc(var(--b)*-0.24)] right-[calc(var(--b)*-0.2)] pointer-events-none select-none"
         >
           <PixelBloom
             data={aboutBloom as PixelBloomData}
@@ -130,11 +130,11 @@ export function AboutSection() {
         </div>
 
         {/* Main Content */}
-        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col gap-4 lg:gap-14 my-auto">
-          <div className="flex flex-col gap-2 lg:gap-6">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-4">
+        <div className="relative z-10 max-w-[1520px] w-full mx-auto flex flex-col gap-4 lg:gap-14 md:portrait:gap-20 my-auto">
+          <div className="flex flex-col gap-2 lg:gap-6 md:portrait:contents">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 lg:gap-4 md:portrait:contents">
               {/* Staggered Display Headline */}
-              <h2 className="font-space font-normal text-[#393939] text-[50px] sm:text-6xl xl:text-[90px] leading-[1.04] tracking-[-0.05em]">
+              <h2 className="font-space font-normal text-[#393939] text-[50px] sm:text-6xl md:text-5xl md:portrait:text-[68px] lg:text-[56px] xl:text-[90px] md:portrait:order-1 leading-[1.04] tracking-[-0.05em]">
                 <span
                   data-scroll-rise
                   data-scroll-y="48"
@@ -142,7 +142,7 @@ export function AboutSection() {
                   data-scroll-origin="left center"
                   data-scroll-start="top 98%"
                   data-scroll-end="top 52%"
-                  className="block sm:pl-12 lg:pl-28"
+                  className="block sm:pl-12 md:pl-10 lg:pl-28"
                 >
                   Built for
                 </span>
@@ -164,7 +164,7 @@ export function AboutSection() {
                   data-scroll-origin="left center"
                   data-scroll-start="top 90%"
                   data-scroll-end="top 44%"
-                  className="block sm:pl-12 lg:pl-28"
+                  className="block sm:pl-12 md:pl-10 lg:pl-28"
                 >
                   and possibilities
                 </span>
@@ -176,13 +176,13 @@ export function AboutSection() {
                 data-scroll-y="36"
                 data-scroll-scale="0.94"
                 data-scroll-origin="center center"
-                className="shrink-0 self-end sm:self-start lg:self-center lg:mr-[3vw]"
+                className="shrink-0 self-end sm:self-start md:self-center md:mr-[1vw] lg:mr-[3vw] md:portrait:order-4 md:portrait:self-end md:portrait:mr-[3vw] md:portrait:[--s:1.28]"
               >
                 <a
                   href="https://makemypass.com/event/fable-chapter-1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-[background-color,transform] duration-150 active:scale-[0.96] [--s:1] sm:[--s:1.42] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
+                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-[background-color,transform] duration-150 active:scale-[0.96] [--s:1] sm:[--s:1.42] md:[--s:1] md:portrait:[--s:1.28] lg:[--s:1.2] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
                 >
                   <svg
                     aria-hidden="true"
@@ -228,12 +228,12 @@ export function AboutSection() {
             </div>
 
             {/* Right-aligned description */}
-            <div className="flex justify-end mt-6 sm:mt-0">
+            <div className="flex justify-end mt-6 sm:mt-0 md:mt-3 md:portrait:mt-0 md:portrait:order-2">
               <p
                 data-scroll-rise
                 data-scroll-y="30"
                 data-scroll-scale="0.98"
-                className="font-crimson-pro font-normal text-[#7f7f7f] text-base sm:text-lg leading-relaxed max-w-[600px] text-left lg:text-right"
+                className="font-crimson-pro font-normal text-[#7f7f7f] text-base sm:text-lg leading-relaxed max-w-[600px] text-left md:text-right"
               >
                 Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn
                 CEM, bringing builders together to create, collaborate, and explore
@@ -243,7 +243,7 @@ export function AboutSection() {
           </div>
 
           {/* 3 Stat Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 pt-4 md:portrait:order-3">
             {STATS.map((stat) => (
               <div
                 key={stat.value}
