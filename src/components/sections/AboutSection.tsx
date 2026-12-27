@@ -79,6 +79,8 @@ export function AboutSection() {
             data-scroll-y="24"
             data-scroll-scale="0.65"
             data-scroll-origin="center center"
+            data-scroll-start="top 115%"
+            data-scroll-end="top 96%"
           >
             <img
               alt=""
@@ -94,6 +96,8 @@ export function AboutSection() {
           <div
             data-scroll-line
             data-scroll-origin="right center"
+            data-scroll-start="top 115%"
+            data-scroll-end="top 96%"
             className="h-[2px] w-[130px] lg:w-[280px] bg-[#b8668f]/60"
           />
           <div
@@ -101,6 +105,8 @@ export function AboutSection() {
             data-scroll-y="24"
             data-scroll-scale="0.65"
             data-scroll-origin="center center"
+            data-scroll-start="top 115%"
+            data-scroll-end="top 96%"
           >
             <img
               alt=""
@@ -113,6 +119,8 @@ export function AboutSection() {
           aria-hidden="true"
           data-scroll-line="vertical"
           data-scroll-origin="center bottom"
+          data-scroll-start="top 100%"
+          data-scroll-end="top 72%"
           className="hidden md:block absolute bottom-20 right-[42px] w-[2px] h-[130px] lg:h-[240px] bg-[#b8668f]/60 pointer-events-none"
         />
 
