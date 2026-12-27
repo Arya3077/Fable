@@ -6,11 +6,36 @@ import scheduleBloom from "@/data/pixel-blooms/schedule-bloom.json";
 import { GrowthFlower, type GrowthStage } from "@/components/sections/GrowthFlower";
 
 const SCHEDULE = [
-  { label: "Registrations Open", date: "Dec 23" },
-  { label: "Registrations Close", date: "Jan 04" },
-  { label: "Shortlisting", date: "Jan 04-05" },
-  { label: "Announce Participants", date: "Jan 06" },
-  { label: "Join us at Fable", date: "Jan 16-17" },
+  {
+    label: "Registrations Open",
+    title: "Doors are open",
+    date: "Dec 28",
+    desc: "Registrations for Fable: Chapter 01 open on Dec 28. Gather your team of 3-4 and sign up before Jan 04.",
+  },
+  {
+    label: "Registrations Close",
+    title: "Last call",
+    date: "Jan 04",
+    desc: "Last call! Registrations close on Jan 04, so lock in your team before the doors shut.",
+  },
+  {
+    label: "Shortlisting",
+    title: "The big shortlist",
+    date: "Jan 04-05",
+    desc: "We go through every application and pick the teams that make the cut. Fingers crossed.",
+  },
+  {
+    label: "Announce Participants",
+    title: "You’re in?",
+    date: "Jan 06",
+    desc: "Shortlisted teams are announced on Jan 06. The ₹300 per head fee is collected only after you're shortlisted.",
+  },
+  {
+    label: "Join us at Fable",
+    title: "Let’s build",
+    date: "Jan 16-17",
+    desc: "Show up, build for 24 hours and turn your idea into reality. Food and power naps are on us.",
+  },
 ] as const;
 
 // Showcase background per stage: green while sprouting, shifting toward the bloom's pink/yellow.
@@ -50,11 +75,10 @@ export function ScheduleBlock() {
           <p
             data-scroll-rise
             data-scroll-y="30"
-            className="font-crimson-text font-normal text-[#f2f2f2] text-base sm:text-lg leading-relaxed mt-3 sm:mt-4 max-w-[600px]"
+            className="font-crimson-pro font-light text-[#f2f2f2] text-base sm:text-lg leading-relaxed mt-3 sm:mt-4 max-w-[600px]"
           >
-            Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn
-            CEM, bringing builders together to create, collaborate, and explore
-            what&apos;s possible.
+            From registration to the final build, here&apos;s how Fable: Chapter
+            01 unfolds. Tap a milestone to see what&apos;s coming up.
           </p>
         </header>
 
@@ -65,14 +89,7 @@ export function ScheduleBlock() {
               const isCurrent = index === 0;
               const isActive = activePhase === index;
               return (
-                <li
-                  key={item.label}
-                  data-scroll-rise
-                  data-scroll-y="34"
-                  data-scroll-scale="0.96"
-                  data-scroll-start={`top ${96 - index * 2}%`}
-                  data-scroll-end={`top ${50 - index * 2}%`}
-                >
+                <li key={item.label}>
                   <button
                     type="button"
                     onClick={() => setActivePhase(index)}
@@ -123,12 +140,11 @@ export function ScheduleBlock() {
               />
             </div>
             <div className="mt-4 sm:mt-5">
-              <h3 className="font-crimson-text font-normal text-white text-xl sm:text-2xl lg:text-[32px] leading-tight">
-                Registrations open
+              <h3 className="font-space font-normal text-white text-xl sm:text-2xl lg:text-[32px] leading-tight tracking-[-0.03em]">
+                {SCHEDULE[activePhase].title}
               </h3>
-              <p className="font-crimson-text font-normal text-white text-sm sm:text-base lg:text-lg leading-snug mt-2">
-                Registrations for Fable: Chapter 01 are open. Shortlisted teams
-                will be announced on Jan 06.
+              <p className="font-crimson-pro font-light text-[#dbe4ff] text-sm sm:text-base lg:text-lg leading-snug mt-2">
+                {SCHEDULE[activePhase].desc}
               </p>
             </div>
           </div>

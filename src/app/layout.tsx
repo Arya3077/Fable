@@ -16,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 const crimsonPro = Crimson_Pro({
   variable: "--font-crimson-pro",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500"],
 });
 
 const crimsonText = Crimson_Text({
