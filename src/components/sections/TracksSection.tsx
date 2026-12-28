@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PixelBloom, type PixelBloomData } from "@/components/PixelBloom";
 import flower1 from "@/data/pixel-blooms/flower-1.json";
 import flower2 from "@/data/pixel-blooms/flower-2.json";
@@ -143,6 +143,111 @@ export function TracksSection() {
     setProgress(Math.min(1, Math.max(0.31, 0.31 + ratio * 0.69)));
   };
 
+  // On mouse devices the carousel scrolls freely (no snap); touch keeps native snapping.
+  const anim = useRef({ target: 0, raf: 0 });
+  // Snap fights programmatic scrolling (e.g. a mouse in a phone-sized window), so pause it meanwhile.
+  const setSnap = (on: boolean) => {
+    const el = scrollRef.current;
+    if (el) el.style.scrollSnapType = on ? "" : "none";
+  };
+  const stopAnim = () => {
+    cancelAnimationFrame(anim.current.raf);
+    anim.current.raf = 0;
+  };
+
+  // Mouse wheel scrolls the carousel sideways, eased, only while it can still move that way.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const a = anim.current;
+    const tick = () => {
+      const diff = a.target - el.scrollLeft;
+      if (Math.abs(diff) < 0.5) {
+        el.scrollLeft = a.target;
+        a.raf = 0;
+        setSnap(true);
+        return;
+      }
+      el.scrollLeft += diff * 0.2;
+      a.raf = requestAnimationFrame(tick);
+    };
+    const onWheel = (e: WheelEvent) => {
+      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (!delta) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const base = a.raf ? a.target : el.scrollLeft;
+      if ((base <= 0 && delta < 0) || (base >= max - 1 && delta > 0)) return;
+      e.preventDefault();
+      setSnap(false);
+      a.target = Math.min(max, Math.max(0, base + delta));
+      if (!a.raf) a.raf = requestAnimationFrame(tick);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      cancelAnimationFrame(a.raf);
+    };
+  }, []);
+
+  // Click-and-drag the carousel with a mouse.
+  const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
+  const onCarouselDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    stopAnim();
+    drag.current = { active: true, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
+  };
+  const onCarouselMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    const el = scrollRef.current;
+    if (!d.active || !el) return;
+    const dx = e.clientX - d.startX;
+    if (!d.moved && Math.abs(dx) > 5) {
+      d.moved = true;
+      setSnap(false);
+      el.setPointerCapture(e.pointerId);
+    }
+    if (d.moved) el.scrollLeft = d.startLeft - dx;
+  };
+  const onCarouselUp = () => {
+    if (drag.current.moved) setSnap(true);
+    drag.current.active = false;
+  };
+  // A drag shouldn't count as a click on a card.
+  const onCarouselClickCapture = (e: React.MouseEvent) => {
+    if (drag.current.moved) {
+      e.stopPropagation();
+      e.preventDefault();
+      drag.current.moved = false;
+    }
+  };
+
+  // Drag or click the progress bar to move the carousel.
+  const scrubTo = (clientX: number, bar: HTMLElement) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    stopAnim();
+    setSnap(false);
+    const rect = bar.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const ratio = Math.min(1, Math.max(0, (p - 0.31) / 0.69));
+    el.scrollLeft = ratio * (el.scrollWidth - el.clientWidth);
+  };
+  const onBarDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    scrubTo(e.clientX, e.currentTarget);
+  };
+  const onBarMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) scrubTo(e.clientX, e.currentTarget);
+  };
+  const onBarUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+      setSnap(true);
+    }
+  };
+
   return (
     <section
       id="tracks"
@@ -193,7 +298,12 @@ export function TracksSection() {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex gap-4 sm:gap-7 overflow-x-auto pl-5 sm:pl-20 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 pb-6 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onPointerDown={onCarouselDown}
+          onPointerMove={onCarouselMove}
+          onPointerUp={onCarouselUp}
+          onPointerCancel={onCarouselUp}
+          onClickCapture={onCarouselClickCapture}
+          className="flex gap-4 [@media(hover:hover)]:cursor-grab [@media(hover:hover)]:active:cursor-grabbing select-none sm:gap-7 overflow-x-auto pl-5 sm:pl-20 pr-5 sm:pr-12 lg:pr-20 scroll-pl-5 sm:scroll-pl-20 pb-6 [@media(hover:none)]:snap-x [@media(hover:none)]:snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {TRACKS.map((track, index) => (
             // The snap target stays untransformed; the rise/scale animation runs on the inner wrapper.
@@ -241,9 +351,20 @@ export function TracksSection() {
 
         {/* Progress Track Bar */}
         <div className="px-5 sm:px-20 mt-4">
-          <div className="w-full h-4 bg-[#d9d9d9] rounded-full overflow-hidden">
+          <div
+            role="slider"
+            aria-label="Scroll tracks"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(((progress - 0.31) / 0.69) * 100)}
+            onPointerDown={onBarDown}
+            onPointerMove={onBarMove}
+            onPointerUp={onBarUp}
+            onPointerCancel={onBarUp}
+            className="w-full h-4 bg-[#d9d9d9] rounded-full overflow-hidden cursor-pointer touch-none"
+          >
             <div
-              className="h-full bg-[#2551f2] rounded-full transition-all duration-150"
+              className="h-full bg-[#2551f2] rounded-full"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
