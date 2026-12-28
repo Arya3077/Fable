@@ -14,7 +14,7 @@ const ORGANIZERS = [
     rope: "sm:h-8",
   },
   {
-    name: "Arya Shibhu",
+    name: "Arya Shibu",
     phone: "8848619982",
     bloom: flower2 as PixelBloomData,
     tile: "bg-[#eaffab]",
