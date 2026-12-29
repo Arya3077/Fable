@@ -31,6 +31,12 @@ const PRIZES = [
   },
 ] as const;
 
+const ELEVEN_PERKS = [
+  { months: "1", tier: "Creator", who: "Every participant", note: "$22/mo · 131K credits" },
+  { months: "3", tier: "Pro", who: "Winning team", note: "$297 each · 600K credits/mo" },
+  { months: "3", tier: "Scale", who: "Best built with ElevenLabs", note: "$897 each · 1.8M credits/mo" },
+] as const;
+
 export function PrizeSection() {
   return (
     <section
@@ -94,6 +100,47 @@ export function PrizeSection() {
               </span>
             </div>
           ))}
+        </div>
+        <div
+          data-scroll-rise
+          data-scroll-y="56"
+          className="w-full grid grid-cols-1 sm:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] gap-0 sm:gap-x-2 sm:gap-y-6 [&>*:nth-child(3)]:mt-6 sm:[&>*:nth-child(3)]:mt-0"
+        >
+          <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#f7f7f7] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-1">
+            <img src="/elevenlabs-logo-black.png" alt="ElevenLabs" className="w-[200px] sm:w-[78%] max-w-[260px] h-auto" />
+          </a>
+          <ul className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#efefef] px-6 sm:px-8 py-3 sm:py-4 flex flex-col divide-y divide-[#2551f2]/15 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
+            {ELEVEN_PERKS.map((k) => (
+              <li key={k.tier} className="py-3 flex items-center gap-4 sm:gap-6">
+                <div className="shrink-0 w-[68px] sm:w-[84px] font-space text-[#2551f2] leading-none tracking-[-0.06em]">
+                  <span className="text-5xl sm:text-6xl">{k.months}</span>
+                  <span className="text-sm sm:text-base tracking-normal ml-1">mo</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-space text-[#2551f2] text-lg sm:text-xl leading-tight tracking-[-0.02em]">
+                    {k.tier} tier
+                  </p>
+                  <p className="font-crimson-text text-[#454545] text-sm sm:text-base">{k.who}</p>
+                </div>
+                <p className="hidden sm:block font-space text-[#2551f2]/70 text-sm text-right">{k.note}</p>
+              </li>
+            ))}
+          </ul>
+
+          <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#eaf1ff] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-1">
+            <img src="/n8n-logo-black.svg" alt="n8n" className="w-[150px] sm:w-[62%] max-w-[190px] h-auto" />
+          </a>
+          <div className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#d9e7ff] px-6 sm:px-8 py-6 flex items-center gap-5 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
+            <span className="font-space text-[#2551f2] text-6xl sm:text-7xl leading-none tracking-[-0.06em]">80</span>
+            <div>
+              <p className="font-space text-[#2551f2] text-lg sm:text-xl leading-tight tracking-[-0.02em]">
+                free n8n Cloud Pro licenses
+              </p>
+              <p className="font-crimson-text text-[#454545] text-sm sm:text-base">
+                One month each, for our participants.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
