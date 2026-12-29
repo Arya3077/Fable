@@ -22,7 +22,7 @@ const SCHEDULE = [
     label: "Shortlisting",
     title: "The big shortlist",
     date: "Jan 08-09",
-    desc: "We go through every application and pick the teams that make the cut. Fingers crossed.",
+    desc: "We read every idea and pick the teams with the strongest ones, so make your pitch count. Fingers crossed.",
   },
   {
     label: "Announce Participants",
