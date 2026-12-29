@@ -32,9 +32,9 @@ const PRIZES = [
 ] as const;
 
 const ELEVEN_PERKS = [
-  { months: "1", tier: "Creator", who: "Every participant", note: "$22/mo · 131K credits" },
-  { months: "3", tier: "Pro", who: "Winning team", note: "$297 each · 600K credits/mo" },
-  { months: "3", tier: "Scale", who: "Best built with ElevenLabs", note: "$897 each · 1.8M credits/mo" },
+  { months: "1", tier: "Creator", who: "Every participant", value: "$22", sub: "per month · 131K credits", all: true },
+  { months: "3", tier: "Pro", who: "Winning team", value: "$297", sub: "value each · 600K credits/mo", all: false },
+  { months: "3", tier: "Scale", who: "Best built with ElevenLabs", value: "$897", sub: "value each · 1.8M credits/mo", all: false },
 ] as const;
 
 export function PrizeSection() {
@@ -111,7 +111,7 @@ export function PrizeSection() {
           </a>
           <ul className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#efefef] px-6 sm:px-8 py-3 sm:py-4 flex flex-col divide-y divide-[#2551f2]/15 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
             {ELEVEN_PERKS.map((k) => (
-              <li key={k.tier} className="py-3 flex items-center gap-4 sm:gap-6">
+              <li key={k.tier} className={`py-3 flex items-center gap-4 sm:gap-6 ${k.all ? "bg-white/70 rounded-2xl -mx-3 sm:-mx-4 px-3 sm:px-4 my-1 border-transparent" : ""}`}>
                 <div className="shrink-0 w-[68px] sm:w-[84px] font-space text-[#2551f2] leading-none tracking-[-0.06em]">
                   <span className="text-5xl sm:text-6xl">{k.months}</span>
                   <span className="text-sm sm:text-base tracking-normal ml-1">mo</span>
@@ -122,7 +122,10 @@ export function PrizeSection() {
                   </p>
                   <p className="font-crimson-text text-[#454545] text-sm sm:text-base">{k.who}</p>
                 </div>
-                <p className="hidden sm:block font-space text-[#2551f2]/70 text-sm text-right">{k.note}</p>
+                <div className="text-right shrink-0">
+                  <p className="font-space text-[#2551f2] text-2xl sm:text-4xl leading-none tracking-[-0.05em]">{k.value}</p>
+                  <p className="hidden sm:block font-space text-[#2551f2]/70 text-xs mt-1">{k.sub}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -131,14 +134,20 @@ export function PrizeSection() {
             <img src="/n8n-logo-black.svg" alt="n8n" className="w-[150px] sm:w-[62%] max-w-[190px] h-auto" />
           </a>
           <div className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#d9e7ff] px-6 sm:px-8 py-6 flex items-center gap-5 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
-            <span className="font-space text-[#2551f2] text-6xl sm:text-7xl leading-none tracking-[-0.06em]">80</span>
+            <span className="font-space text-[#2551f2] text-6xl sm:text-7xl leading-none tracking-[-0.06em]">
+              1<span className="text-sm sm:text-base tracking-normal ml-1">mo</span>
+            </span>
             <div>
               <p className="font-space text-[#2551f2] text-lg sm:text-xl leading-tight tracking-[-0.02em]">
-                free n8n Cloud Pro licenses
+                n8n Cloud Pro
               </p>
               <p className="font-crimson-text text-[#454545] text-sm sm:text-base">
-                One month each, for our participants.
+                Free licenses for participants, while they last.
               </p>
+            </div>
+            <div className="ml-auto text-right shrink-0">
+              <p className="font-space text-[#2551f2] text-2xl sm:text-4xl leading-none tracking-[-0.05em]">$60</p>
+              <p className="hidden sm:block font-space text-[#2551f2]/70 text-xs mt-1">value each</p>
             </div>
           </div>
         </div>

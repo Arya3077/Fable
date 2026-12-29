@@ -10,6 +10,7 @@ import { Footer } from "@/components/sections/Footer";
 import { OrganizersSection } from "@/components/sections/OrganizersSection";
 import { PrizeSection } from "@/components/sections/PrizeSection";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { SponsorStrip } from "@/components/sections/SponsorStrip";
 import { TracksSection } from "@/components/sections/TracksSection";
 
 type IntroPhase = "loading" | "grid" | "scene" | "content";
@@ -133,6 +134,7 @@ export function HomeShell() {
         <TwinkleGovernor />
         <main>
           <HeroSection />
+          <SponsorStrip />
           <AboutSection />
           <TracksSection />
           <PrizeSection />

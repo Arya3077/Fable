@@ -314,23 +314,6 @@ export function HeroSection() {
           className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
         />
       </div>
-
-      {/* Sponsors: bottom-right */}
-      <div
-        data-scroll-parallax="8"
-        className="absolute bottom-7 right-3 z-10 flex items-end gap-3 sm:bottom-8 sm:right-10 sm:gap-6"
-      >
-        <img
-          alt="ElevenLabs"
-          src="/elevenlabs-logo-black.png"
-          className="h-[14.4px] sm:h-[21.6px] xl:h-[28.8px] w-auto brightness-0 invert"
-        />
-        <img
-          alt="n8n"
-          src="/n8n-logo-black.svg"
-          className="h-[14.4px] sm:h-[21.6px] xl:h-[28.8px] w-auto brightness-0 invert"
-        />
-      </div>
     </section>
   );
 }
