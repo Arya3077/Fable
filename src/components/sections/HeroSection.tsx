@@ -288,30 +288,47 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Organizers: top-left, under the navbar */}
+      {/* Organizers: under the navbar on phones, bottom, right of the character on lg+ */}
       <div
         data-scroll-parallax="8"
-        className="absolute z-10 flex items-center gap-3 sm:gap-6 left-4 top-[96px] sm:left-12 sm:top-[136px]"
+        className="absolute z-10 flex items-center gap-3 sm:gap-6 left-4 top-[96px] sm:left-12 sm:top-[136px] lg:top-auto lg:bottom-8 lg:left-[290px]"
       >
-        <img
-          alt="Sathwa"
-          src="/assets/sathwa-logo-white.png"
-          className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
-        />
         <img
           alt="μLearn CEM"
           src="/assets/mulearn-cem.svg"
-          className="h-4 sm:h-6 lg:h-8 w-auto"
-        />
-        <img
-          alt="EPIC"
-          src="/epic-logo.png"
-          className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
+          className="h-[14px] sm:h-[22px] lg:h-[29px] w-auto"
         />
         <img
           alt="CODIAC"
           src="/codiac-logo.png"
-          className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
+          className="h-[25px] sm:h-9 lg:h-[43px] w-auto object-contain"
+        />
+        <img
+          alt="EPIC"
+          src="/epic-logo.png"
+          className="h-[25px] sm:h-9 lg:h-[43px] w-auto object-contain"
+        />
+        <img
+          alt="Sathwa"
+          src="/assets/sathwa-logo-white.png"
+          className="h-[25px] sm:h-9 lg:h-[43px] w-auto object-contain"
+        />
+      </div>
+
+      {/* Sponsors: bottom-right (sm and up; phones use the strip below the hero) */}
+      <div
+        data-scroll-parallax="8"
+        className="absolute bottom-8 lg:bottom-[46px] xl:bottom-[44px] right-10 z-10 hidden sm:flex items-end gap-6"
+      >
+        <img
+          alt="ElevenLabs"
+          src="/elevenlabs-logo-black.png"
+          className="h-[19px] lg:h-[13.5px] xl:h-[18px] w-auto brightness-0 invert"
+        />
+        <img
+          alt="n8n"
+          src="/n8n-logo-black.svg"
+          className="h-[19px] lg:h-[13.5px] xl:h-[18px] w-auto brightness-0 invert"
         />
       </div>
     </section>
