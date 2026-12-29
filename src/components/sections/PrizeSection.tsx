@@ -32,7 +32,7 @@ const PRIZES = [
 ] as const;
 
 const ELEVEN_PERKS = [
-  { months: "1", tier: "Creator", who: "Every participant", value: "$22", sub: "per month · 131K credits", all: true },
+  { months: "1", tier: "Creator", who: "Every participant", value: "$22", sub: "value per month · 131K credits", all: true },
   { months: "3", tier: "Pro", who: "Winning team", value: "$297", sub: "value each · 600K credits/mo", all: false },
   { months: "3", tier: "Scale", who: "Best built with ElevenLabs", value: "$897", sub: "value each · 1.8M credits/mo", all: false },
 ] as const;
@@ -124,7 +124,10 @@ export function PrizeSection() {
                 </div>
                 <div className="text-right shrink-0">
                   <p className="font-space text-[#2551f2] text-2xl sm:text-4xl leading-none tracking-[-0.05em]">{k.value}</p>
-                  <p className="hidden sm:block font-space text-[#2551f2]/70 text-xs mt-1">{k.sub}</p>
+                  <p className="font-space text-[#2551f2]/70 text-[10px] sm:text-xs mt-1">
+                    {k.sub.split(" · ")[0]}
+                    <span className="hidden sm:inline"> · {k.sub.split(" · ")[1]}</span>
+                  </p>
                 </div>
               </li>
             ))}
@@ -147,7 +150,7 @@ export function PrizeSection() {
             </div>
             <div className="ml-auto text-right shrink-0">
               <p className="font-space text-[#2551f2] text-2xl sm:text-4xl leading-none tracking-[-0.05em]">$60</p>
-              <p className="hidden sm:block font-space text-[#2551f2]/70 text-xs mt-1">value each</p>
+              <p className="font-space text-[#2551f2]/70 text-[10px] sm:text-xs mt-1">value each</p>
             </div>
           </div>
         </div>
