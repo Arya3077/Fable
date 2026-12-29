@@ -288,26 +288,48 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom-right Partner Logos */}
+      {/* Organizers: top-left, under the navbar */}
       <div
         data-scroll-parallax="8"
-        className="absolute bottom-3 right-3 z-10 flex items-end gap-2 min-[360px]:gap-4 sm:bottom-8 sm:right-10 sm:gap-8"
+        className="absolute z-10 flex items-center gap-3 sm:gap-6 left-4 top-[96px] sm:left-12 sm:top-[136px]"
       >
-        <div className="flex flex-col items-center">
-          <img
-            alt="Sathwa Logo"
-            src="/assets/sathwa-logo-white.png"
-            className="h-8 min-[360px]:h-10 sm:h-16 w-auto object-contain"
-          />
-        </div>
+        <img
+          alt="Sathwa"
+          src="/assets/sathwa-logo-white.png"
+          className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
+        />
+        <img
+          alt="μLearn CEM"
+          src="/assets/mulearn-cem.svg"
+          className="h-4 sm:h-6 lg:h-8 w-auto"
+        />
+        <img
+          alt="EPIC"
+          src="/epic-logo.png"
+          className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
+        />
+        <img
+          alt="CODIAC"
+          src="/codiac-logo.png"
+          className="h-7 sm:h-10 lg:h-12 w-auto object-contain"
+        />
+      </div>
 
-        <div className="flex flex-col items-end pb-1">
-          <img
-            alt="I�Learn CEM"
-            src="/assets/mulearn-cem.svg"
-            className="h-5 min-[360px]:h-7 sm:h-10 w-auto"
-          />
-        </div>
+      {/* Sponsors: bottom-right */}
+      <div
+        data-scroll-parallax="8"
+        className="absolute bottom-7 right-3 z-10 flex items-end gap-3 sm:bottom-8 sm:right-10 sm:gap-6"
+      >
+        <img
+          alt="ElevenLabs"
+          src="/elevenlabs-logo-black.png"
+          className="h-[14.4px] sm:h-[21.6px] xl:h-[28.8px] w-auto brightness-0 invert"
+        />
+        <img
+          alt="n8n"
+          src="/n8n-logo-black.svg"
+          className="h-[14.4px] sm:h-[21.6px] xl:h-[28.8px] w-auto brightness-0 invert"
+        />
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const TITLE = "Fable: Chapter 01 - The Space between Idea & Reality | Hackathon";
 const DESCRIPTION =
-  "Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn CEM ⨯ Sathwa’27, bringing builders together to create, collaborate, and explore what's possible.";
+  "Fable: Chapter 01 is a national-level 24-hour hackathon by CODIAC, EPIC and μLearn CEM ⨯ Sathwa’27, bringing builders together to create, collaborate, and explore what's possible.";
 
 export const metadata: Metadata = {
   // Social images need an absolute URL. Override with NEXT_PUBLIC_SITE_URL (e.g. for a custom domain).

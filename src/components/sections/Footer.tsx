@@ -86,7 +86,7 @@ export function Footer() {
               </h2>
               <div className="pl-[2.3cqw] -mr-[0.8cqw] pt-4 sm:pt-6 pb-8 sm:pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6">
                 <p className="font-space text-[#ebebeb]/70 text-[11px] sm:text-xs tracking-[0.06em]">
-                  © 2026 Fable: Chapter 01 · μLearn CEM | Sathwa’27
+                  © 2026 Fable: Chapter 01 · CODIAC × EPIC × μLearn CEM | Sathwa’27
                 </p>
                 <p className="hidden sm:block font-space text-[#ebebeb]/50 text-[11px] sm:text-xs tracking-[0.06em]">
                   grown with pixels &amp; too much caffeine

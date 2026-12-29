@@ -243,8 +243,8 @@ export function AboutSection() {
                 data-scroll-scale="0.98"
                 className="font-crimson-pro font-normal text-[#7f7f7f] text-base sm:text-lg leading-relaxed max-w-[600px] text-left md:text-right"
               >
-                Fable: Chapter 01 is a national-level 24-hour hackathon by μLearn
-                CEM, bringing builders together to create, collaborate, and explore
+                Fable: Chapter 01 is a national-level 24-hour hackathon
+                bringing builders together to create, collaborate, and explore
                 what&apos;s possible.
               </p>
             </div>
