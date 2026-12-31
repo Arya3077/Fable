@@ -154,6 +154,17 @@ export function PrizeSection() {
             </div>
           </div>
         </div>
+        <a
+          href="https://www.sandcovery.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="-mt-2 sm:-mt-4 flex items-center gap-3 rounded-[18px] sm:rounded-full bg-[#fff6ff] px-5 py-3 shadow-[0_16px_40px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          <img src="/sandcovery-logo.svg" alt="" aria-hidden="true" className="size-8 shrink-0" />
+          <p className="font-crimson-text text-[#454545] text-sm sm:text-base leading-snug">
+            Also supported by <span className="font-semibold text-[#2551f2]">Sandcovery</span>, with 1,500 core-hours of CPU sandbox time for every team.
+          </p>
+        </a>
       </div>
     </section>
   );
