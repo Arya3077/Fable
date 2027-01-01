@@ -37,6 +37,11 @@ const ELEVEN_PERKS = [
   { months: "3", tier: "Scale", who: "Best built with ElevenLabs", value: "$897", sub: "value each · 1.8M credits/mo", all: false },
 ] as const;
 
+const SOLARI_PERKS = [
+  { value: "$15", who: "Every participant", sub: "Solari credits, while they last" },
+  { value: "$100", who: "Winning team", sub: "Solari credits per member" },
+] as const;
+
 export function PrizeSection() {
   return (
     <section
@@ -153,6 +158,20 @@ export function PrizeSection() {
               <p className="font-space text-[#2551f2]/70 text-[10px] sm:text-xs mt-1">value each</p>
             </div>
           </div>
+          <a href="https://www.getsolari.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#fbfff0] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] max-sm:mt-6 sm:mt-0 transition-transform duration-200 hover:-translate-y-1">
+            <img src="/assets/Solari-logo-full.svg" alt="Solari" className="w-[170px] sm:w-[70%] max-w-[220px] h-auto" />
+          </a>
+          <ul className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#f0ffc9] px-6 sm:px-8 py-3 sm:py-4 flex flex-col divide-y divide-[#2551f2]/15 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
+            {SOLARI_PERKS.map((k) => (
+              <li key={k.who} className="py-3 flex items-center gap-4 sm:gap-6">
+                <p className="shrink-0 w-[92px] sm:w-[120px] font-space text-[#2551f2] text-4xl sm:text-5xl leading-none tracking-[-0.06em]">{k.value}</p>
+                <div className="flex-1 min-w-0">
+                  <p className="font-space text-[#2551f2] text-lg sm:text-xl leading-tight tracking-[-0.02em]">{k.who}</p>
+                  <p className="font-crimson-text text-[#454545] text-sm sm:text-base">{k.sub}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
         <a
           href="https://www.sandcovery.com/"
