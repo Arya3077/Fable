@@ -191,7 +191,7 @@ export function AboutSection() {
                   data-umami-event="register-click-about"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-[background-color,transform] duration-150 active:scale-[0.96] [--s:1] sm:[--s:1.42] md:[--s:1] md:portrait:[--s:1.28] lg:[--s:1.2] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
+                  className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-[background-color,transform] duration-150 active:scale-[0.96] [--s:1.2] sm:[--s:1.42] md:[--s:1] md:portrait:[--s:1.28] lg:[--s:1.2] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"
                 >
                   <svg
                     aria-hidden="true"
@@ -242,9 +242,9 @@ export function AboutSection() {
                 data-scroll-rise
                 data-scroll-y="30"
                 data-scroll-scale="0.98"
-                className="font-crimson-pro font-normal text-[#7f7f7f] text-base sm:text-lg leading-relaxed max-w-[600px] text-left md:text-right"
+                className="font-crimson-pro font-normal text-[#7f7f7f] text-[17px] leading-relaxed max-w-[600px] text-left md:text-right"
               >
-                Fable: Chapter 01 is a national-level 24-hour hackathon
+                Fable: Chapter 01 is a national-level <strong className="font-semibold text-[#2551f2]">24-hour hackathon</strong>{" "}
                 bringing builders together to create, collaborate, and explore
                 what&apos;s possible.
               </p>
