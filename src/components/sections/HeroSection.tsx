@@ -44,20 +44,20 @@ export function HeroSection() {
       tl.fromTo(
         "[data-hero='fable-bar']",
         { y: 80, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 1.6, clearProps: "transform,opacity,visibility" },
+        { y: 0, autoAlpha: 1, duration: 0.6, clearProps: "transform,opacity,visibility" },
       );
 
       tl.fromTo(
         "[data-hero='headline']",
-        { x: -50, autoAlpha: 0 },
+        { x: -30, autoAlpha: 0 },
         {
           x: 0,
           autoAlpha: 1,
-          duration: 0.9,
-          stagger: 0.12,
+          duration: 0.5,
+          stagger: 0.08,
           clearProps: "transform,opacity,visibility",
         },
-        "-=0.7",
+        "-=0.45",
       );
 
       tl.fromTo(
@@ -66,11 +66,11 @@ export function HeroSection() {
         {
           y: 0,
           autoAlpha: 1,
-          duration: 0.7,
-          stagger: 0.15,
+          duration: 0.4,
+          stagger: 0.1,
           clearProps: "transform,opacity,visibility",
         },
-        "-=0.45",
+        "-=0.3",
       );
     }, root);
 

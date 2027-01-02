@@ -60,26 +60,18 @@ export function HomeShell() {
       });
 
     const run = async () => {
-      const minLoader = wait(2200);
-      // Never let slow/stalled assets (e.g. on mobile networks) keep the loader up forever.
-      const images = Promise.race([
-        Promise.all(HERO_IMAGES.map(preloadImage)),
-        wait(6000),
-      ]);
-      await Promise.all([minLoader, images]);
-      if (cancelled) return;
+      // Warm the hero images in the background; never block the text on them.
+      HERO_IMAGES.forEach((src) => void preloadImage(src));
 
-      // Reveal the grid/background first.
+      // Reveal the grid right away, then the scene, then the headline and CTA.
       setPhase("grid");
-      await wait(350);
+      await wait(120);
       if (cancelled) return;
 
-      // Pop in the flower, navbar, and avatar.
       setPhase("scene");
-      await wait(800);
+      await wait(150);
       if (cancelled) return;
 
-      // Then reveal the headline and CTA.
       setPhase("content");
     };
 
@@ -99,7 +91,7 @@ export function HomeShell() {
       <div ref={rootRef} className="min-h-screen w-full overflow-x-clip">
         <div
           aria-hidden={!showLoader}
-          className={`fixed inset-0 z-[80] flex items-center justify-center bg-[#2551f2] transition-opacity duration-500 ${
+          className={`fixed inset-0 z-[80] flex items-center justify-center bg-[#2551f2] transition-opacity duration-300 ${
             showLoader ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
