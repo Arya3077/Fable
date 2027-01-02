@@ -111,7 +111,7 @@ export function PrizeSection() {
           data-scroll-y="56"
           className="w-full grid grid-cols-1 sm:grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] gap-0 sm:gap-x-2 sm:gap-y-6 [&>*:nth-child(3)]:mt-6 sm:[&>*:nth-child(3)]:mt-0"
         >
-          <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#f7f7f7] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-1">
+          <a href="https://elevenlabs.io" data-umami-event="sponsor-elevenlabs" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#f7f7f7] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-1">
             <img src="/elevenlabs-logo-black.png" alt="ElevenLabs" className="w-[200px] sm:w-[78%] max-w-[260px] h-auto" />
           </a>
           <ul className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#efefef] px-6 sm:px-8 py-3 sm:py-4 flex flex-col divide-y divide-[#2551f2]/15 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
@@ -138,7 +138,7 @@ export function PrizeSection() {
             ))}
           </ul>
 
-          <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#eaf1ff] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-1">
+          <a href="https://n8n.io" data-umami-event="sponsor-n8n" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#eaf1ff] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-1">
             <img src="/n8n-logo-black.svg" alt="n8n" className="w-[150px] sm:w-[62%] max-w-[190px] h-auto" />
           </a>
           <div className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#d9e7ff] px-6 sm:px-8 py-6 flex items-center gap-5 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
@@ -158,7 +158,7 @@ export function PrizeSection() {
               <p className="font-space text-[#2551f2]/70 text-[10px] sm:text-xs mt-1">value each</p>
             </div>
           </div>
-          <a href="https://www.getsolari.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#fbfff0] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] max-sm:mt-6 sm:mt-0 transition-transform duration-200 hover:-translate-y-1">
+          <a href="https://www.getsolari.com/" data-umami-event="sponsor-solari" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center rounded-[22px] sm:rounded-[28px] max-sm:rounded-b-none bg-[#fbfff0] px-6 py-6 sm:py-8 shadow-[0_24px_60px_rgba(20,33,95,0.18)] max-sm:mt-6 sm:mt-0 transition-transform duration-200 hover:-translate-y-1">
             <img src="/assets/Solari-logo-full.svg" alt="Solari" className="w-[170px] sm:w-[70%] max-w-[220px] h-auto" />
           </a>
           <ul className="rounded-[22px] sm:rounded-[28px] max-sm:rounded-t-none bg-[#f0ffc9] px-6 sm:px-8 py-3 sm:py-4 flex flex-col divide-y divide-[#2551f2]/15 shadow-[0_24px_60px_rgba(20,33,95,0.18)]">
@@ -174,7 +174,7 @@ export function PrizeSection() {
           </ul>
         </div>
         <a
-          href="https://www.sandcovery.com/"
+          href="https://www.sandcovery.com/" data-umami-event="sponsor-sandcovery"
           target="_blank"
           rel="noopener noreferrer"
           className="-mt-2 sm:-mt-4 flex items-center gap-3 rounded-[18px] sm:rounded-full bg-[#fff6ff] px-5 py-3 shadow-[0_16px_40px_rgba(20,33,95,0.18)] transition-transform duration-200 hover:-translate-y-0.5"

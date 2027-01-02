@@ -134,6 +134,7 @@ export function Navbar() {
 
           <a
             href="https://makemypass.com/event/fable-chapter-1"
+            data-umami-event="register-click-navbar"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}

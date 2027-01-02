@@ -6,6 +6,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -80,6 +81,12 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#ebebeb] text-black font-sans selection:bg-[#2551f2] selection:text-white">
         {children}
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="1b72fa6d-0bfe-47a8-a86b-757cbb095f0c"
+          strategy="afterInteractive"
+        />
         <Analytics />
         <SpeedInsights />
       </body>

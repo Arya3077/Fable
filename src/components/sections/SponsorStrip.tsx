@@ -3,7 +3,7 @@ export function SponsorStrip() {
     <div className="sm:hidden w-full bg-[#2551f2] px-6 py-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-12">
       <p className="font-crimson-text text-[#ebebeb]/75 text-base sm:text-lg">Partners</p>
       <a
-        href="https://elevenlabs.io"
+        href="https://elevenlabs.io" data-umami-event="sponsor-elevenlabs"
         target="_blank"
         rel="noopener noreferrer"
         className="transition-opacity duration-200 hover:opacity-80"
@@ -15,7 +15,7 @@ export function SponsorStrip() {
         />
       </a>
       <a
-        href="https://n8n.io"
+        href="https://n8n.io" data-umami-event="sponsor-n8n"
         target="_blank"
         rel="noopener noreferrer"
         className="transition-opacity duration-200 hover:opacity-80"

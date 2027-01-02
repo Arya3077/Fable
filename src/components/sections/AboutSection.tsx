@@ -188,6 +188,7 @@ export function AboutSection() {
               >
                 <a
                   href="https://makemypass.com/event/fable-chapter-1"
+                  data-umami-event="register-click-about"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative inline-flex items-center justify-between bg-[#d9d9d9] hover:bg-[#d0d0d0] rounded-full transition-[background-color,transform] duration-150 active:scale-[0.96] [--s:1] sm:[--s:1.42] md:[--s:1] md:portrait:[--s:1.28] lg:[--s:1.2] xl:[--s:1.95] w-[calc(var(--s)*239px)] h-[calc(var(--s)*53px)] pl-[calc(var(--s)*26px)] pr-[calc(var(--s)*8px)]"

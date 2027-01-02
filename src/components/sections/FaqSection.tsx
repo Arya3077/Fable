@@ -74,7 +74,7 @@ export function FaqSection() {
                 value={faq.id}
                 className="border-b border-[#d0d0d0] py-4 sm:py-6"
               >
-                <AccordionTrigger className="gap-4 font-space font-normal text-base min-[400px]:text-lg sm:text-xl xl:text-2xl leading-tight tracking-[-0.02em] text-black hover:no-underline py-2 items-center [&_[data-slot=accordion-trigger-icon]]:size-5 [&_[data-slot=accordion-trigger-icon]]:text-black">
+                <AccordionTrigger data-umami-event="faq-click" data-umami-event-question={faq.id} className="gap-4 font-space font-normal text-base min-[400px]:text-lg sm:text-xl xl:text-2xl leading-tight tracking-[-0.02em] text-black hover:no-underline py-2 items-center [&_[data-slot=accordion-trigger-icon]]:size-5 [&_[data-slot=accordion-trigger-icon]]:text-black">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="font-space font-normal text-[#454545] text-sm sm:text-base xl:text-lg leading-relaxed tracking-[-0.01em] pt-2 pb-1">
