@@ -142,7 +142,7 @@ export function AboutSection() {
           <div className="flex flex-col gap-2 lg:gap-6 md:portrait:contents">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 lg:gap-4 md:portrait:contents">
               {/* Staggered Display Headline */}
-              <h2 className="font-space font-normal text-[#393939] text-[50px] sm:text-6xl md:text-5xl md:portrait:text-[68px] lg:text-[56px] xl:text-[90px] md:portrait:order-1 leading-[1.04] tracking-[-0.05em]">
+              <h2 className="font-space font-normal text-[#393939] text-[50px] max-[375.98px]:text-[45px] sm:text-6xl md:text-5xl md:portrait:text-[68px] lg:text-[56px] xl:text-[90px] md:portrait:order-1 leading-[1.04] tracking-[-0.05em]">
                 <span
                   data-scroll-rise
                   data-scroll-y="48"
