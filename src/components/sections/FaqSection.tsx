@@ -25,10 +25,16 @@ const FAQS = [
       "Three's a team, four's a party, five's a crowd. Teams need a minimum of 3 members and a maximum of 4.",
   },
   {
+    id: "faq-shortlisting",
+    question: "Is there any shortlisting?",
+    answer:
+      "Yes! We'll hand you problem statements, and you pitch your idea for one of them. We shortlist the strongest ideas, and that's how we pick the final teams that get to board Fable: Chapter 01.",
+  },
+  {
     id: "faq-3",
     question: "Is there any registration fee?",
     answer:
-      "Yep, ₹300 per head. But keep your wallet closed for now, we only collect it after you've been shortlisted. No shortlist, no payment.",
+      "Yep, ₹300 per head, collected only after you're shortlisted. No shortlist, no payment. Plus, the team with the top μLearn Karma points (above Level 5) gets in free.",
   },
   {
     id: "faq-accommodation",
